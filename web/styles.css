@@ -162,3 +162,12 @@ details.advanced { margin-top: 2px; } details.advanced summary { cursor: pointer
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
+
+/* ---------------------------------------------------------------- embassy edition (/app?audience=embassy) */
+html:not([data-audience="embassy"]) .emb-only { display: none; }
+.safety-banner { margin: 0 0 14px; padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(251, 191, 36, .45);
+  background: rgba(251, 191, 36, .08); color: #fde68a; font-size: 14px; line-height: 1.6; }
+.sim-label { color: #fde68a; margin: 4px 0 8px; }
+.sc-group { font-size: 15px; letter-spacing: .02em; margin: 6px 0 12px; opacity: .85; }
+.sc-divider { margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .12); }
+[dir="rtl"] .sc-group { letter-spacing: 0; }

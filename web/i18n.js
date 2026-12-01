@@ -331,6 +331,10 @@ const I18N = {
     "app.de.run": "Run",
     "app.de.step": "Step {n}",
     "app.de.timeline": "Matching people after each prompt",
+    "app.de.emb": "Embassy briefing scenarios",
+    "app.de.more": "Other demonstration scenarios",
+    "emb.sim": "Simulated example. All names and details are fictional.",
+    "emb.safety": "Please do not type real names or real information. This demonstration runs only on this laptop and stores no text.",
     "app.ex.h": "Identifiability budget",
     "app.ex.p": "For each person a session talks about: how many employees in the reference population would still match what has left. Population:",
     "app.ex.session": "Session",
@@ -739,6 +743,10 @@ const I18N = {
     "app.de.run": "شغّل",
     "app.de.step": "الخطوة {n}",
     "app.de.timeline": "عدد الأشخاص المطابقين بعد كل طلب",
+    "app.de.emb": "سيناريوهات إحاطة السفارة",
+    "app.de.more": "سيناريوهات عرض أخرى",
+    "emb.sim": "مثال مُحاكى. جميع الأسماء والتفاصيل وهمية.",
+    "emb.safety": "يُرجى عدم كتابة أسماء أو معلومات حقيقية. يعمل هذا العرض على هذا الجهاز فقط ولا يخزّن أي نص.",
     "app.ex.h": "ميزانية قابلية التعرّف",
     "app.ex.p": "لكل شخص تتحدث عنه الجلسة: كم موظفًا في المجتمع المرجعي ما زال يطابق ما غادر. المجتمع المرجعي:",
     "app.ex.session": "الجلسة",
@@ -835,6 +843,20 @@ const LANG_KEY = "aegis-lang";
 let LANG = "en";
 try { const s = localStorage.getItem(LANG_KEY); if (s === "ar" || s === "en") LANG = s; } catch (_) { /* storage blocked */ }
 if (!["en", "ar"].includes(LANG)) LANG = "en";
+
+// Edition: "?audience=embassy" switches the product site and the live demo to the embassy edition.
+// The choice is remembered until "?audience=general".
+const AUDIENCE_KEY = "aegis-audience";
+let AUDIENCE = "general";
+try { if (localStorage.getItem(AUDIENCE_KEY) === "embassy") AUDIENCE = "embassy"; } catch (_) { /* storage blocked */ }
+{
+  const q = new URLSearchParams(location.search).get("audience");
+  if (q === "embassy" || q === "general") {
+    AUDIENCE = q;
+    try { localStorage.setItem(AUDIENCE_KEY, q); } catch (_) { /* storage blocked */ }
+  }
+}
+document.documentElement.dataset.audience = AUDIENCE;
 
 function t(key, vars) {
   let s = (I18N[LANG] && I18N[LANG][key]) ?? I18N.en[key] ?? key;

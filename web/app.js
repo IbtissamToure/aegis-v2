@@ -281,12 +281,19 @@ async function loadScenarios() {
   if (!SCENARIOS) SCENARIOS = await api("/api/v1/demo/scenarios");
   if ($("scenarios").dataset.lang === LANG && $("scenarios").children.length) return; // keep results already on screen
   $("scenarios").dataset.lang = LANG;
-  clear($("scenarios"), ...SCENARIOS.scenarios.map((sc) => {
+  const card = (sc) => {
     const out = el("div", { class: "steps" });
     const btn = el("button", { class: "primary", onclick: () => runScenario(sc, out, btn) }, t("app.de.run"));
-    return el("div", { class: "card scenario" }, el("div", { class: "step-head" }, el("h3", { dir: "auto" }, sc.title), btn), sc.note ? el("p", { class: "muted", dir: "auto" }, sc.note) : null,
+    const title = (LANG === "ar" && sc.title_ar) || sc.title, note = (LANG === "ar" && sc.note_ar) || sc.note;
+    return el("div", { class: "card scenario" }, el("div", { class: "step-head" }, el("h3", { dir: "auto" }, title), btn), note ? el("p", { class: "muted", dir: "auto" }, note) : null,
+      sc.audience === "embassy" ? el("p", { class: "small sim-label" }, t("emb.sim")) : null,
       el("ol", { class: "small" }, ...sc.steps.map((s) => el("li", { dir: "auto" }, s.prompt.length > 160 ? s.prompt.slice(0, 160) + "…" : s.prompt))), out);
-  }));
+  };
+  const embassy = SCENARIOS.scenarios.filter((sc) => sc.audience === "embassy");
+  const general = SCENARIOS.scenarios.filter((sc) => sc.audience !== "embassy");
+  if (AUDIENCE !== "embassy") { clear($("scenarios"), ...general.map(card)); return; }
+  clear($("scenarios"), el("h2", { class: "sc-group" }, t("app.de.emb")), ...embassy.map(card),
+    el("h2", { class: "sc-group sc-divider" }, t("app.de.more")), ...general.map(card));
 }
 async function runScenario(sc, out, btn) {
   btn.disabled = true; clear(out);
