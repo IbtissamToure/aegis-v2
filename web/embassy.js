@@ -38,7 +38,8 @@
     2: [["OpenAI, 24 March 2023", "https://openai.com/index/march-20-chatgpt-outage/"]],
     3: [["NSW Government", "https://www.nsw.gov.au/departments-and-agencies/nsw-reconstruction-authority/resilient-homes-program-data-breach"],
         ["iTnews", "https://www.itnews.com.au/news/nsw-gov-contractor-uploaded-excel-spreadsheet-of-flood-victims-data-to-chatgpt-620815"]],
-    4: [["TechCrunch, 31 July 2025", "https://techcrunch.com/2025/07/31/your-public-chatgpt-queries-are-getting-indexed-by-google-and-other-search-engines/"],
+    4: [["Fast Company, 30 July 2025", "https://www.fastcompany.com/91376687/google-indexing-chatgpt-conversations"],
+        ["TechCrunch, 31 July 2025", "https://techcrunch.com/2025/07/31/your-public-chatgpt-queries-are-getting-indexed-by-google-and-other-search-engines/"],
         ["The Register, 1 August 2025", "https://www.theregister.com/2025/08/01/openai_removes_chatgpt_selfdoxing_option/"]],
   };
   const EV_ICON = { 1: "code", 2: "server", 3: "sheet", 4: "check" };
