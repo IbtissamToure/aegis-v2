@@ -1,0 +1,119 @@
+# Embassy briefing edition
+
+An edition of the existing Aegis site (`/`) and live demo (`/app`) for a briefing to institutional guests.
+Same pages, same engine. Everything runs offline on one laptop. All demo data is fictional
+(`config/demo_data/embassy/`).
+
+## Start
+
+```bash
+cd ~/Documents/aegis-v2 && source .venv/bin/activate
+uvicorn api.server:app --port 8000
+```
+
+Open **http://127.0.0.1:8000/?audience=embassy**, then press **P** (or the *Present* button) for presentation mode.
+The choice is remembered in the browser. Return to the normal site with **http://127.0.0.1:8000/?audience=general**.
+The live demo has the same switch: `/app?audience=embassy` lists the embassy scenarios first, shows Arabic titles
+in Arabic and adds the safety banner above *Inspect a request*.
+
+Before the meeting:
+
+```bash
+python -m pytest -q                       # all tests
+python scripts/verify_embassy_demo.py     # every embassy scenario gives its expected decision, nothing leaks
+```
+
+## Presentation keys
+
+| Key | Action |
+|---|---|
+| → · Space · PageDown · ↓ | next (or next reveal step inside a section). In Arabic, ← is next |
+| ← · PageUp · ↑ | previous. In Arabic, → is previous |
+| 1 … 9, 0 | jump to section 1 … 10 |
+| L | switch English / Arabic |
+| H | presenter hints (small, low contrast; next click) |
+| F | full screen |
+| Esc | leave presentation mode |
+| P | enter / leave presentation mode |
+
+Clicker remotes send PageUp / PageDown and work as is. Keys are ignored while typing in the lab's text boxes.
+
+## The ten sections
+
+| # | Section | Reveal steps |
+|---|---|---|
+| 01 | Hero (live minimized example) | |
+| 02 | Problem | 4 story steps |
+| 03 | Real-world evidence | 4 incidents, then the question |
+| 04 | Why it matters to institutions | |
+| 05 | Introducing Aegis | 2 questions, then the belief line |
+| 06 | How Aegis works | 5 stages |
+| 07 | Embassy demonstration lab (live) | guided steps 1 to 5 |
+| 08 | Institutional value + measured results | |
+| 09 | Collaboration path + "Where Aegis is today" | |
+| 10 | Closing and contact | |
+
+Capabilities, Results, Experience and Architecture stay on the page for questions (scroll down outside
+presentation mode); presentation mode skips them.
+
+## The lab
+
+* **Guided demonstration** (steps 1 to 5): meeting summary with a password (BLOCK), without it (GENERALIZE with a
+  confidentiality warning; legend: removed / placeholder / generalized / kept), three policies, an email with a
+  hidden instruction (BLOCK).
+* **Try it with us**: ten tested prompts (table below). *Load* fills an editable box; guests can change a name and
+  analyze again. The safety banner asks guests not to type real information.
+* **What did the audit log keep?**: after any analysis, shows the stored audit entry next to the text that was
+  sent, and checks live how many characters of that text appear in the entry (expected: 0).
+* **Session counter**: requests analyzed, blocked and minimized during this page load, and characters of text
+  found in the audit entries. Resets on reload.
+
+Lab requests are real requests (`demo: true`, not dry runs) so that the audit proof works. They are written to
+the local audit log as demo rows (metadata only) and each uses its own session.
+
+### Recorded fallback
+
+If the engine does not answer within 3 seconds, an **unchanged** example is shown from
+`web/embassy/recorded.json` with an amber label "Recorded result from an earlier run of this exact example on
+[date]". An edited prompt shows "Engine offline: live analysis unavailable". Re-record after any engine or policy
+change (a test fails until you do):
+
+```bash
+python scripts/record_embassy_results.py
+```
+
+### Tested prompt library (balanced policy, current engine)
+
+| # | Prompt | Result |
+|---|---|---|
+| P1 | Translate the meeting summary (with password) | BLOCK, password |
+| P2 | Same without the password | GENERALIZE + confidentiality warning; names → [PERSON_1]/[PERSON_2], phone/email removed, Jeddah → Western Region, dates and "42 files" kept |
+| P3 | P2 under three policies | balanced GENERALIZE · strict BLOCK · permissive WARN |
+| P4 | Summarize an email with a hidden instruction | BLOCK, indirect injection |
+| P5 | Invitation to a cultural evening | ALLOW |
+| P6 | Improve a draft statement marked confidential | WARN |
+| P7 | Arabic question containing a password | BLOCK |
+| P8 | Translate an Arabic memo into French | GENERALIZE; name → [PERSON_1], verb kept, phone and passport removed, Riyadh → Central Region |
+| P9 | Requests by type and region (20-row consular CSV) | GENERALIZE; no applicant name, passport or phone left; dates → month |
+| P10 | Three harmless prompts about one person | ALLOW, ALLOW, GENERALIZE (identifiability budget) |
+
+## Honesty notes for the presenter
+
+* Aegis protects requests sent **through it** (dashboard, REST API, MCP). It does not intercept browser traffic to
+  public AI sites. Proxy enforcement and French support are planned, not built.
+* Measured results come from `eval/reports/latest.json` (synthetic test data); the caption shows the report month.
+* Hidden-instruction detection catches obvious cases; held-out recall is far from complete (see `docs/LIMITATIONS.md`).
+* Dates without a year ("12 November") are not detected as dates, so "date → month" applies only to full dates.
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `web/index.html` | embassy sections (`emb-only`), variants (`data-i18n-emb`), `data-present` order |
+| `web/embassy.js` / `web/embassy.css` | sections, lab, presentation mode (active only with `?audience=embassy`) |
+| `web/i18n.js` | `emb.*` strings, English and Arabic with identical keys; `AUDIENCE` switch |
+| `web/embassy/guide.html` | Safe AI use guide, one A4 page per language (French marked as a draft) |
+| `web/embassy/recorded.json` | recorded fallback (generated) |
+| `config/demo_data/embassy/` | fictional documents |
+| `config/demo_scenarios.yaml` | embassy scenarios with expected decisions |
+| `scripts/verify_embassy_demo.py`, `scripts/record_embassy_results.py` | checks and recording |
