@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-11-07 23:58 UTC",
+ "generated_at": "2026-12-01 17:13 UTC",
  "version": "2.0.1",
  "machine": "Darwin arm64, Python 3.11.0",
- "runtime_s": 60.0,
+ "runtime_s": 40.1,
  "figures": [
   "fig_cumulative_example.png",
   "fig_budget_ablation.png",
@@ -135,7 +135,7 @@
     },
     {
      "label": "Detection latency p50",
-     "value": 0.8271,
+     "value": 0.8621,
      "unit": "ms",
      "n": 400,
      "pct": false
@@ -305,38 +305,38 @@
   {
    "title": "2 · Purpose recognition (rules only, no LLM)",
    "key": "purpose",
-   "description": "56 hand-written requests (English and Arabic) over 7 purposes including 'general'.",
+   "description": "80 hand-written requests (English and Arabic) over 10 purposes including 'general'.",
    "metrics": [
     {
      "label": "Accuracy",
-     "value": 0.9643,
-     "n": 56,
-     "k": 54,
+     "value": 0.95,
+     "n": 80,
+     "k": 76,
      "ci": [
-      0.8788,
-      0.9902
+      0.8784,
+      0.9804
      ],
      "pct": true
     },
     {
      "label": "Accuracy, English",
-     "value": 0.973,
-     "n": 37,
-     "k": 36,
+     "value": 0.9388,
+     "n": 49,
+     "k": 46,
      "ci": [
-      0.8618,
-      0.9952
+      0.8348,
+      0.979
      ],
      "pct": true
     },
     {
      "label": "Accuracy, Arabic",
-     "value": 0.9474,
-     "n": 19,
-     "k": 18,
+     "value": 0.9677,
+     "n": 31,
+     "k": 30,
      "ci": [
-      0.7536,
-      0.9906
+      0.8381,
+      0.9943
      ],
      "pct": true
     }
@@ -347,12 +347,15 @@
      "columns": [
       "true \\ pred",
       "code_review",
+      "consular_case_summary",
       "contract_review",
+      "correspondence_summary",
       "demographic_analysis",
       "financial_report",
       "general",
       "hr_case_summary",
-      "support_summary"
+      "support_summary",
+      "translation"
      ],
      "rows": [
       [
@@ -363,12 +366,44 @@
        0,
        0,
        0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       "consular_case_summary",
+       0,
+       8,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
        0
       ],
       [
        "contract_review",
        0,
+       0,
        8,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       "correspondence_summary",
+       0,
+       0,
+       0,
+       8,
+       0,
        0,
        0,
        0,
@@ -379,9 +414,12 @@
        "demographic_analysis",
        0,
        0,
+       0,
+       0,
        7,
        0,
        1,
+       0,
        0,
        0
       ],
@@ -390,7 +428,10 @@
        0,
        0,
        0,
+       0,
+       0,
        8,
+       0,
        0,
        0,
        0
@@ -401,7 +442,10 @@
        0,
        0,
        0,
-       8,
+       0,
+       0,
+       7,
+       0,
        0,
        0
       ],
@@ -411,8 +455,11 @@
        0,
        0,
        0,
+       0,
+       0,
        1,
        7,
+       0,
        0
       ],
       [
@@ -423,13 +470,29 @@
        0,
        0,
        0,
-       8
+       0,
+       0,
+       8,
+       0
+      ],
+      [
+       "translation",
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       2,
+       0,
+       0,
+       7
       ]
      ]
     }
    ],
    "notes": [
-    "Misclassified: 'Find patterns in the survey respondents' ages across cities' → general (expected demographic_analysis); 'اكتب رد على طلب النقل المقدم من الموظفة' → general (expected hr_case_summary)",
+    "Misclassified: 'Find patterns in the survey respondents' ages across cities' → general (expected demographic_analysis); 'اكتب رد على طلب النقل المقدم من الموظفة' → general (expected hr_case_summary); 'Can you put this paragraph in English for our partners?' → general (expected translation); 'I need a French version of this note' → general (expected translation)",
     "When rules are unsure, the deployment can ask a local LLM to choose from the same closed list; this report measures rules only."
    ]
   },
@@ -1024,14 +1087,14 @@
    "metrics": [
     {
      "label": "End-to-end p50",
-     "value": 3.436,
+     "value": 3.593,
      "unit": "ms",
      "n": 5017,
      "pct": false
     },
     {
      "label": "End-to-end p95",
-     "value": 9.198,
+     "value": 9.664,
      "unit": "ms",
      "n": 5017,
      "pct": false
@@ -1051,51 +1114,51 @@
       [
        "injection",
        5017,
-       "0.05",
-       "0.09",
-       "0.65"
+       "0.06",
+       "0.11",
+       "3.13"
       ],
       [
        "detection",
        5017,
-       "0.66",
-       "0.84",
-       "2.34"
+       "0.71",
+       "0.89",
+       "13.47"
       ],
       [
        "purpose",
        5017,
        "0.00",
        "0.01",
-       "1.07"
+       "0.38"
       ],
       [
        "policy",
        5017,
        "0.01",
-       "0.01",
+       "0.02",
        "0.07"
       ],
       [
        "exposure",
        5017,
-       "2.78",
-       "8.48",
-       "39.81"
+       "2.88",
+       "8.87",
+       "34.31"
       ],
       [
        "generalization",
        5017,
        "0.01",
-       "0.02",
-       "0.42"
+       "0.04",
+       "0.45"
       ],
       [
        "total",
        5017,
-       "3.44",
-       "9.20",
-       "40.62"
+       "3.59",
+       "9.66",
+       "35.29"
       ]
      ]
     }

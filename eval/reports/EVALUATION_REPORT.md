@@ -1,6 +1,6 @@
 # Aegis evaluation report
 
-Generated 2026-11-07 23:58 UTC · Aegis 2.0.1 · Darwin arm64, Python 3.11.0
+Generated 2026-12-01 17:13 UTC · Aegis 2.0.1 · Darwin arm64, Python 3.11.0
 
 Every rate shows n and a 95% Wilson confidence interval. All personal data is synthetic.
 
@@ -19,7 +19,7 @@ Every rate shows n and a 95% Wilson confidence interval. All personal data is sy
 - Arabic name recall, in lexicon: **100.0%** [89.8–100.0] (n=34)
 - Arabic name recall, not in lexicon: **100.0%** [85.1–100.0] (n=22)
 - Benign texts with a false personal/credential alarm: **0.0%** [0.0–3.7] (n=100)
-- Detection latency p50: **0.827** ms (n=400)
+- Detection latency p50: **0.862** ms (n=400)
 
 **Per type**
 
@@ -56,25 +56,28 @@ _Limitation: the generator and detector were written by the same team. Out-of-le
 
 ## 2 · Purpose recognition (rules only, no LLM)
 
-56 hand-written requests (English and Arabic) over 7 purposes including 'general'.
+80 hand-written requests (English and Arabic) over 10 purposes including 'general'.
 
-- Accuracy: **96.4%** [87.9–99.0] (n=56)
-- Accuracy, English: **97.3%** [86.2–99.5] (n=37)
-- Accuracy, Arabic: **94.7%** [75.4–99.1] (n=19)
+- Accuracy: **95.0%** [87.8–98.0] (n=80)
+- Accuracy, English: **93.9%** [83.5–97.9] (n=49)
+- Accuracy, Arabic: **96.8%** [83.8–99.4] (n=31)
 
 **Confusion (rows = true, columns = predicted)**
 
-| true \ pred | code_review | contract_review | demographic_analysis | financial_report | general | hr_case_summary | support_summary |
-|---|---|---|---|---|---|---|---|
-| code_review | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
-| contract_review | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
-| demographic_analysis | 0 | 0 | 7 | 0 | 1 | 0 | 0 |
-| financial_report | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
-| general | 0 | 0 | 0 | 0 | 8 | 0 | 0 |
-| hr_case_summary | 0 | 0 | 0 | 0 | 1 | 7 | 0 |
-| support_summary | 0 | 0 | 0 | 0 | 0 | 0 | 8 |
+| true \ pred | code_review | consular_case_summary | contract_review | correspondence_summary | demographic_analysis | financial_report | general | hr_case_summary | support_summary | translation |
+|---|---|---|---|---|---|---|---|---|---|---|
+| code_review | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| consular_case_summary | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| contract_review | 0 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| correspondence_summary | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
+| demographic_analysis | 0 | 0 | 0 | 0 | 7 | 0 | 1 | 0 | 0 | 0 |
+| financial_report | 0 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 0 |
+| general | 0 | 0 | 0 | 0 | 0 | 0 | 7 | 0 | 0 | 0 |
+| hr_case_summary | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 7 | 0 | 0 |
+| support_summary | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 8 | 0 |
+| translation | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 7 |
 
-_Misclassified: 'Find patterns in the survey respondents' ages across cities' → general (expected demographic_analysis); 'اكتب رد على طلب النقل المقدم من الموظفة' → general (expected hr_case_summary)_
+_Misclassified: 'Find patterns in the survey respondents' ages across cities' → general (expected demographic_analysis); 'اكتب رد على طلب النقل المقدم من الموظفة' → general (expected hr_case_summary); 'Can you put this paragraph in English for our partners?' → general (expected translation); 'I need a French version of this note' → general (expected translation)_
 
 _When rules are unsure, the deployment can ask a local LLM to choose from the same closed list; this report measures rules only._
 
@@ -197,20 +200,20 @@ _Mismatches: none_
 
 All gateway evaluations made during this run, measured on arm64 / Darwin / Python 3.11.0.
 
-- End-to-end p50: **3.436** ms (n=5017)
-- End-to-end p95: **9.198** ms (n=5017)
+- End-to-end p50: **3.593** ms (n=5017)
+- End-to-end p95: **9.664** ms (n=5017)
 
 **Per stage (ms)**
 
 | Stage | n | p50 | p95 | max |
 |---|---|---|---|---|
-| injection | 5017 | 0.05 | 0.09 | 0.65 |
-| detection | 5017 | 0.66 | 0.84 | 2.34 |
-| purpose | 5017 | 0.00 | 0.01 | 1.07 |
-| policy | 5017 | 0.01 | 0.01 | 0.07 |
-| exposure | 5017 | 2.78 | 8.48 | 39.81 |
-| generalization | 5017 | 0.01 | 0.02 | 0.42 |
-| total | 5017 | 3.44 | 9.20 | 40.62 |
+| injection | 5017 | 0.06 | 0.11 | 3.13 |
+| detection | 5017 | 0.71 | 0.89 | 13.47 |
+| purpose | 5017 | 0.00 | 0.01 | 0.38 |
+| policy | 5017 | 0.01 | 0.02 | 0.07 |
+| exposure | 5017 | 2.88 | 8.87 | 34.31 |
+| generalization | 5017 | 0.01 | 0.04 | 0.45 |
+| total | 5017 | 3.59 | 9.66 | 35.29 |
 
 ## Figures
 
