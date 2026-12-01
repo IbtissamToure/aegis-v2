@@ -110,3 +110,28 @@ def test_passport_and_phone_columns_typed_by_header(aegis, header):
 def test_courriel_column_is_email():
     found = {f.type for f in D.detect("nom,courriel\nAwa Diop,awa@example.org\n")}
     assert "email" in found
+
+
+# ------------------------------------------------------------------ 1.5 surname-only mentions share the pseudonym
+def test_surname_only_mention_gets_same_placeholder(aegis):
+    d = aegis.evaluate("Ms. Fatou Ndiaye confirmed the visit. Ndiaye can be reached tomorrow.", dry_run=True)
+    assert d.minimized_prompt.count("[PERSON_1]") == 2 and "PERSON_2" not in d.minimized_prompt
+    assert "Ndiaye" not in d.minimized_prompt
+
+
+def test_surname_after_title_links_across_prompt_and_content(aegis):
+    d = aegis.evaluate("Translate this note about Amadou Diallo.", "Mr. Diallo will arrive on Monday. Diallo asked for a car.",
+                       purpose="hr_case_summary", dry_run=True)
+    assert "Diallo" not in d.minimized_prompt + d.minimized_content
+    assert d.minimized_content.count("[PERSON_1]") == 2
+
+
+def test_arabic_surname_only_mention_gets_same_placeholder(aegis):
+    d = aegis.evaluate("السيدة فاطو نجاي أكدت الموعد، ويمكن الاتصال بـ نجاي غدا", dry_run=True)
+    assert "نجاي" not in d.minimized_prompt
+    assert "PERSON_2" not in d.minimized_prompt
+
+
+def test_shared_surname_is_not_linked_to_either_person(aegis):
+    d = aegis.evaluate("Mr. Amadou Diallo and Ms. Awa Diallo attended. Diallo will report.", dry_run=True)
+    assert "[PERSON_1]" in d.minimized_prompt and "[PERSON_2]" in d.minimized_prompt

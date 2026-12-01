@@ -127,6 +127,43 @@ class Detector:
         return findings
 
 
+def link_surnames(texts: dict[str, str], findings: list[Finding]) -> list[Finding]:
+    """Give a surname-only mention the identity of the full name it belongs to, within one request.
+
+    "Fatou Ndiaye ... Ndiaye can be reached" -> both mentions share one value (and so one pseudonym).
+    A surname shared by two different full names in the request is ambiguous and is not linked.
+    ``texts`` maps segment ("prompt" / "content") to its original text; findings use original offsets.
+    """
+    full: dict[str, Optional[str]] = {}
+    for f in findings:
+        toks = f.text.split()
+        if f.type == "person_name" and len(toks) >= 2:
+            key, val = toks[-1].casefold(), f.value_norm or f.text.lower()
+            full[key] = val if full.get(key, val) == val else None
+    full = {k: v for k, v in full.items() if v}
+    if not full:
+        return findings
+    for f in findings:  # single-word mentions already detected ("Ms. Ndiaye")
+        if f.type == "person_name" and f.text.casefold() in full:
+            f.value_norm = full[f.text.casefold()]
+    info, extra = ENTITY_TYPES["person_name"], []
+    for seg, text in texts.items():
+        if not text:
+            continue
+        taken = [(f.start, f.end) for f in findings + extra if f.segment == seg]
+        for key, val in full.items():
+            for m in re.finditer(r"(?<!\w)" + re.escape(key) + r"(?!\w)", text, re.I):
+                word = m.group(0)
+                if (word.isascii() and not word[0].isupper()) or any(m.start() < e and m.end() > s for s, e in taken):
+                    continue
+                taken.append((m.start(), m.end()))
+                extra.append(Finding(id=f"{seg[0]}{len(findings) + len(extra) + 1}", type="person_name", category=info["category"],
+                                     segment=seg, start=m.start(), end=m.end(), text=word, confidence=0.8, severity=info["severity"],
+                                     detector="context:surname_link", evidence="Surname of a person named earlier in this request",
+                                     attribute=TRACKED_ATTRIBUTES.get("person_name"), value_norm=val))
+    return findings + extra
+
+
 _PRIORITY_DETECTORS = ("tabular:", "validator:")
 
 
