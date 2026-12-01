@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#050914">
   <link rel="icon" href="/static/brand/aegis-shield-128.png" type="image/png">
   <link rel="stylesheet" href="/static/site.css">
+  <link rel="stylesheet" href="/static/embassy.css">
 </head>
 <body class="site">
   <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -18,19 +19,25 @@
     <div class="nav-in">
       <a class="nav-brand" href="#top" aria-label="AEGIS">
         <img src="/static/brand/aegis-shield-128.png" alt="" width="30" height="36">
-        <span class="wm">AEGIS</span><span class="wm-sep" aria-hidden="true"></span><span class="wm-ar" lang="ar">درع</span>
+        <span class="wm">AEGIS</span><span class="wm-sep gen-only" aria-hidden="true"></span><span class="wm-ar gen-only" lang="ar">درع</span>
       </a>
       <nav class="nav-links" id="nav-links" aria-label="Sections">
         <a href="#problem" data-i18n="nav.problem">Problem</a>
+        <a href="#evidence" class="emb-only" data-i18n="emb.nav.evidence">Evidence</a>
         <a href="#how" data-i18n="nav.how">How it works</a>
-        <a href="#capabilities" data-i18n="nav.capabilities">Capabilities</a>
-        <a href="#results" data-i18n="nav.results">Results</a>
-        <a href="#architecture" data-i18n="nav.architecture">Architecture</a>
+        <a href="#lab" class="emb-only" data-i18n="emb.nav.lab">Demonstration</a>
+        <a href="#value" class="emb-only" data-i18n="emb.nav.value">Value</a>
+        <a href="#path" class="emb-only" data-i18n="emb.nav.path">Next steps</a>
+        <a href="#capabilities" class="gen-only" data-i18n="nav.capabilities">Capabilities</a>
+        <a href="#results" class="gen-only" data-i18n="nav.results">Results</a>
+        <a href="#architecture" class="gen-only" data-i18n="nav.architecture">Architecture</a>
       </nav>
       <div class="nav-actions">
+        <span class="emb-badge emb-only" data-i18n="emb.badge">Embassy briefing edition</span>
+        <button type="button" class="present-btn emb-only" id="present-btn" data-i18n="emb.present">Present</button>
         <span class="status-pill" id="status-pill" role="status"><i></i><span data-i18n="status.checking">Checking engine…</span></span>
         <button type="button" class="lang-btn" data-lang-switch>العربية</button>
-        <a class="btn btn-primary btn-sm" href="/app" data-i18n="nav.demo">Live demo</a>
+        <a class="btn btn-primary btn-sm gen-only" href="/app" data-i18n="nav.demo">Live demo</a>
         <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links"><span class="sr" data-i18n="nav.menu">Menu</span><i></i><i></i><i></i></button>
       </div>
     </div>
@@ -38,17 +45,18 @@
 
   <main id="main">
     <!-- ============================ A · HERO -->
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero" id="hero" data-present="both" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow reveal"><span class="dot"></span><span data-i18n="hero.eyebrow">AI governance and data-protection gateway</span></p>
+          <p class="eyebrow reveal"><span class="dot"></span><span data-i18n="hero.eyebrow" data-i18n-emb="emb.hero.eyebrow">AI governance and data-protection gateway</span></p>
+          <p class="hero-q emb-only reveal" data-i18n="emb.hero.q"></p>
           <h1 id="hero-title" class="hero-title reveal">
             <span data-i18n="hero.title1">Your AI.</span>
             <span data-i18n="hero.title2">Your Data.</span>
             <span class="grad" data-i18n="hero.title3">Your Control.</span>
           </h1>
-          <p class="hero-sub reveal" data-i18n="hero.sub">Secure the way your organization uses AI. Gain visibility, prevent data exposure, and govern generative AI interactions, all through one intelligent security layer.</p>
-          <p class="hero-sub2 reveal" data-i18n="hero.sub.ar">ذكاء اصطناعي أكثر أمانًا. بيانات تحت سيطرتك. وحوكمة بلا تعقيد.</p>
+          <p class="hero-sub reveal" data-i18n="hero.sub" data-i18n-emb="emb.hero.sub">Secure the way your organization uses AI. Gain visibility, prevent data exposure, and govern generative AI interactions, all through one intelligent security layer.</p>
+          <p class="hero-sub2 gen-only reveal" data-i18n="hero.sub.ar">ذكاء اصطناعي أكثر أمانًا. بيانات تحت سيطرتك. وحوكمة بلا تعقيد.</p>
           <div class="hero-ctas reveal">
             <a class="btn btn-primary" href="#how"><span data-i18n="hero.cta1">Explore the platform</span><svg class="ico flip-rtl" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg></a>
             <a class="btn btn-ghost" href="/app#inspect"><span data-i18n="hero.cta2">Try live demo</span></a>
@@ -76,6 +84,7 @@
             <figcaption><span class="pc-dot green"></span><span data-i18n="hero.out">What leaves the organization</span><span class="pc-action" id="hero-action"></span></figcaption>
             <p class="pc-text" id="hero-out" dir="auto"></p>
             <p class="pc-src" id="hero-src"></p>
+            <p class="pc-src pc-sim emb-only" data-i18n="emb.hero.example"></p>
           </figure>
         </div>
       </div>
@@ -83,20 +92,20 @@
     </section>
 
     <!-- ============================ B · PROBLEM -->
-    <section class="sec" id="problem" aria-labelledby="pb-title">
+    <section class="sec" id="problem" data-present="both" aria-labelledby="pb-title">
       <div class="wrap">
         <header class="sec-head reveal">
           <p class="eyebrow"><span class="dot"></span><span data-i18n="pb.eyebrow">The problem</span></p>
           <h2 id="pb-title" data-i18n="pb.title">Generative AI arrived faster than governance did.</h2>
-          <p class="lead" data-i18n="pb.lead"></p>
+          <p class="lead" data-i18n="pb.lead" data-i18n-emb="emb.pb.lead"></p>
         </header>
 
         <div class="story">
           <ol class="story-steps" id="story-steps">
-            <li class="story-step active" data-step="1"><button type="button"><span class="num">01</span><span><b data-i18n="pb.s1.t"></b><span data-i18n="pb.s1.d"></span></span></button></li>
-            <li class="story-step" data-step="2"><button type="button"><span class="num">02</span><span><b data-i18n="pb.s2.t"></b><span data-i18n="pb.s2.d"></span></span></button></li>
-            <li class="story-step" data-step="3"><button type="button"><span class="num">03</span><span><b data-i18n="pb.s3.t"></b><span data-i18n="pb.s3.d"></span></span></button></li>
-            <li class="story-step" data-step="4"><button type="button"><span class="num">04</span><span><b data-i18n="pb.s4.t"></b><span data-i18n="pb.s4.d"></span></span></button></li>
+            <li class="story-step active" data-step="1"><button type="button"><span class="num">01</span><span><b data-i18n="pb.s1.t" data-i18n-emb="emb.pb.s1.t"></b><span data-i18n="pb.s1.d" data-i18n-emb="emb.pb.s1.d"></span></span></button></li>
+            <li class="story-step" data-step="2"><button type="button"><span class="num">02</span><span><b data-i18n="pb.s2.t" data-i18n-emb="emb.pb.s2.t"></b><span data-i18n="pb.s2.d" data-i18n-emb="emb.pb.s2.d"></span></span></button></li>
+            <li class="story-step" data-step="3"><button type="button"><span class="num">03</span><span><b data-i18n="pb.s3.t" data-i18n-emb="emb.pb.s3.t"></b><span data-i18n="pb.s3.d" data-i18n-emb="emb.pb.s3.d"></span></span></button></li>
+            <li class="story-step" data-step="4"><button type="button"><span class="num">04</span><span><b data-i18n="pb.s4.t" data-i18n-emb="emb.pb.s4.t"></b><span data-i18n="pb.s4.d"></span></span></button></li>
           </ol>
 
           <div class="scene glass" id="scene" data-step="1" aria-hidden="true">
@@ -104,11 +113,12 @@
               <span class="zone-label" data-i18n="pb.org">Organization</span>
               <div class="actor">
                 <svg viewBox="0 0 64 64" class="actor-ico"><circle cx="32" cy="20" r="11"/><path d="M10 58c2-13 11-20 22-20s20 7 22 20"/></svg>
-                <span data-i18n="pb.employee">Employee</span>
+                <span data-i18n="pb.employee" data-i18n-emb="emb.pb.staff">Employee</span>
               </div>
               <div class="bubble">
-                <span class="bubble-label" data-i18n="pb.prompt">Prompt</span>
-                <p>Summarize the leave case of <mark class="tk">Noura Alotaibi</mark>, <mark class="tk">ID 1034567899</mark>, salary <mark class="tk">SAR 31,000</mark>. Key: <mark class="tk">sk-proj-Q7f9…</mark></p>
+                <span class="bubble-label" data-i18n="pb.prompt" data-i18n-emb="emb.pb.request">Prompt</span>
+                <p class="emb-only">Translate into French: Meeting summary, 14 October. <mark class="tk">Ms. Fatou Ndiaye</mark> can be reached at <mark class="tk">0551234567</mark>. Next visit: <mark class="tk">Jeddah</mark> office, 3 November. Shared drive password: <mark class="tk">Teranga2026!</mark></p>
+                <p class="gen-only">Summarize the leave case of <mark class="tk">Noura Alotaibi</mark>, <mark class="tk">ID 1034567899</mark>, salary <mark class="tk">SAR 31,000</mark>. Key: <mark class="tk">sk-proj-Q7f9…</mark></p>
               </div>
             </div>
             <div class="boundary"><span></span></div>
@@ -119,21 +129,68 @@
                 <span data-i18n="pb.ext">External AI service</span>
               </div>
               <ul class="risks">
-                <li data-i18n="pb.r1"></li><li data-i18n="pb.r2"></li><li data-i18n="pb.r3"></li><li data-i18n="pb.r4"></li>
+                <li data-i18n="pb.r1"></li><li data-i18n="pb.r2"></li><li data-i18n="pb.r3" data-i18n-emb="emb.pb.r3"></li><li data-i18n="pb.r4"></li>
               </ul>
             </div>
           </div>
         </div>
 
-        <div class="gaps">
+        <p class="emb-stat emb-only reveal"><b data-i18n="emb.pb.stat"></b> <span data-i18n="emb.pb.stat.src"></span></p>
+
+        <div class="gaps gen-only">
           <article class="gap reveal"><span class="gap-n">1</span><h3 data-i18n="pb.gap1.t"></h3><p data-i18n="pb.gap1.d"></p></article>
           <article class="gap reveal"><span class="gap-n">2</span><h3 data-i18n="pb.gap2.t"></h3><p data-i18n="pb.gap2.d"></p></article>
         </div>
       </div>
     </section>
 
+    <!-- ============================ EMBASSY 03 · EVIDENCE (embassy edition only) -->
+    <section class="sec emb-only" id="evidence" data-present="embassy" aria-labelledby="ev-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="eyebrow"><span class="dot"></span><span data-i18n="emb.ev.eyebrow">Real-world evidence</span></p>
+          <h2 id="ev-title" data-i18n="emb.ev.title"></h2>
+        </header>
+        <div class="ev" id="ev">
+          <ol class="ev-list" id="ev-list"></ol>
+          <article class="ev-detail glass" id="ev-detail" aria-live="polite"></article>
+        </div>
+        <p class="ev-q" id="ev-q" data-i18n="emb.ev.q"></p>
+      </div>
+    </section>
+
+    <!-- ============================ EMBASSY 04 · INSTITUTIONS -->
+    <section class="sec sec-alt emb-only" id="institutions" data-present="embassy" aria-labelledby="in-title">
+      <div class="wrap">
+        <p class="emb-banner" data-i18n="emb.in.banner"></p>
+        <header class="sec-head">
+          <p class="eyebrow"><span class="dot"></span><span data-i18n="emb.in.eyebrow">Why it matters to institutions</span></p>
+          <h2 id="in-title" data-i18n="emb.in.title"></h2>
+        </header>
+        <ul class="in-tiles" id="in-tiles"></ul>
+        <p class="in-foot" data-i18n="emb.in.foot"></p>
+      </div>
+    </section>
+
+    <!-- ============================ EMBASSY 05 · MEET AEGIS -->
+    <section class="sec emb-only" id="meet" data-present="embassy" aria-labelledby="meet-title">
+      <div class="wrap meet">
+        <img class="meet-shield" src="/static/brand/aegis-shield.png" alt="" width="96" height="116">
+        <p class="eyebrow"><span class="dot"></span><span data-i18n="emb.meet.eyebrow">Introducing Aegis</span></p>
+        <h2 id="meet-title" class="meet-name">Aegis</h2>
+        <p class="meet-tag" data-i18n="brand.tag"></p>
+        <p class="lead meet-lead" data-i18n="emb.meet.lead"></p>
+        <div class="meet-vs">
+          <p class="meet-q q1 pstep" data-pstep="1" data-i18n="emb.meet.q1"></p>
+          <p class="meet-q q2 pstep" data-pstep="2" data-i18n="emb.meet.q2"></p>
+        </div>
+        <p class="meet-belief pstep" data-pstep="3" data-i18n="emb.meet.belief"></p>
+        <p class="meet-credit" data-i18n="emb.meet.credit"></p>
+      </div>
+    </section>
+
     <!-- ============================ C · HOW IT WORKS -->
-    <section class="sec sec-alt" id="how" aria-labelledby="how-title">
+    <section class="sec sec-alt" id="how" data-present="both" aria-labelledby="how-title">
       <div class="wrap">
         <header class="sec-head reveal">
           <p class="eyebrow"><span class="dot"></span><span data-i18n="how.eyebrow">How Aegis works</span></p>
@@ -176,8 +233,69 @@
       </div>
     </section>
 
+    <!-- ============================ EMBASSY 07 · DEMONSTRATION LAB (live engine) -->
+    <section class="sec emb-only" id="lab" data-present="embassy" aria-labelledby="lab-title">
+      <div class="wrap">
+        <header class="lab-head">
+          <div>
+            <p class="eyebrow"><span class="dot"></span><span data-i18n="emb.lab.eyebrow">Embassy demonstration lab</span></p>
+            <h2 id="lab-title" data-i18n="emb.lab.title"></h2>
+          </div>
+          <div class="lab-meta">
+            <span class="status-pill" id="lab-status"><i></i><span data-i18n="status.checking">Checking engine…</span></span>
+            <p class="lab-sim" data-i18n="emb.sim"></p>
+          </div>
+        </header>
+        <p class="lab-counter" id="lab-counter" aria-live="polite"></p>
+        <div class="lab-grid">
+          <nav class="lab-nav" aria-label="Demonstration">
+            <ol class="lab-steps" id="lab-steps"></ol>
+            <div class="lab-tabs">
+              <button type="button" class="lab-tab" data-tab="try" data-i18n="emb.lab.tab.try">Try it with us</button>
+              <button type="button" class="lab-tab" data-tab="audit" data-i18n="emb.lab.tab.audit">What did the audit log keep?</button>
+            </div>
+          </nav>
+          <div class="lab-panel glass" id="lab-panel" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ EMBASSY 08 · VALUE -->
+    <section class="sec sec-alt emb-only" id="value" data-present="embassy" aria-labelledby="val-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="eyebrow"><span class="dot"></span><span data-i18n="emb.val.eyebrow">Institutional value</span></p>
+          <h2 id="val-title" data-i18n="emb.val.title"></h2>
+        </header>
+        <ul class="val-tiles" id="val-tiles"></ul>
+        <div class="val-stats" id="val-stats"></div>
+        <p class="val-caption"><span class="badge b-synth" data-i18n="badge.synthetic"></span><span id="val-caption"></span></p>
+        <p class="val-line" data-i18n="emb.val.line"></p>
+      </div>
+    </section>
+
+    <!-- ============================ EMBASSY 09 · COLLABORATION PATH -->
+    <section class="sec emb-only" id="path" data-present="embassy" aria-labelledby="path-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="eyebrow"><span class="dot"></span><span data-i18n="emb.path.eyebrow">Collaboration path</span></p>
+          <h2 id="path-title" data-i18n="emb.path.title"></h2>
+        </header>
+        <div class="path">
+          <div class="path-left">
+            <ol class="path-steps" id="path-steps"></ol>
+            <a class="btn btn-ghost path-guide" id="guide-link" href="/static/embassy/guide.html" target="_blank" rel="noopener" data-i18n="emb.path.guide">Safe AI use guide</a>
+          </div>
+          <aside class="path-status glass">
+            <h3 data-i18n="emb.path.status"></h3>
+            <div id="path-status"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
     <!-- ============================ D · CAPABILITIES -->
-    <section class="sec" id="capabilities" aria-labelledby="cap-title">
+    <section class="sec" id="capabilities" data-present="general" aria-labelledby="cap-title">
       <div class="wrap">
         <header class="sec-head reveal">
           <p class="eyebrow"><span class="dot"></span><span data-i18n="cap.eyebrow">Core capabilities</span></p>
@@ -284,7 +402,7 @@
     </section>
 
     <!-- ============================ E · RESULTS -->
-    <section class="sec sec-alt" id="results" aria-labelledby="res-title">
+    <section class="sec sec-alt" id="results" data-present="general" aria-labelledby="res-title">
       <div class="wrap">
         <header class="sec-head reveal">
           <p class="eyebrow"><span class="dot"></span><span data-i18n="res.eyebrow">Results</span></p>
@@ -307,7 +425,7 @@
     </section>
 
     <!-- ============================ F · EXPERIENCE -->
-    <section class="sec xp" id="experience" aria-labelledby="xp-title">
+    <section class="sec xp" id="experience" data-present="general" aria-labelledby="xp-title">
       <div class="wrap">
         <div class="xp-box glass reveal">
           <div class="xp-copy">
@@ -322,7 +440,7 @@
     </section>
 
     <!-- ============================ G · ARCHITECTURE -->
-    <section class="sec sec-alt" id="architecture" aria-labelledby="ar-title">
+    <section class="sec sec-alt" id="architecture" data-present="general" aria-labelledby="ar-title">
       <div class="wrap">
         <header class="sec-head reveal">
           <p class="eyebrow"><span class="dot"></span><span data-i18n="ar.eyebrow">Architecture</span></p>
@@ -379,12 +497,15 @@
     </section>
 
     <!-- ============================ H · FINAL CTA -->
-    <section class="final" aria-labelledby="fin-title">
+    <section class="final" id="final" data-present="both" aria-labelledby="fin-title">
       <div class="wrap final-in reveal">
         <img src="/static/brand/aegis-shield.png" alt="" width="96" height="116" class="final-shield">
-        <h2 id="fin-title" data-i18n="fin.title"></h2>
-        <p class="lead" data-i18n="fin.sub"></p>
-        <div class="hero-ctas center">
+        <h2 id="fin-title" data-i18n="fin.title" data-i18n-emb="emb.fin.title"></h2>
+        <p class="lead gen-only" data-i18n="fin.sub"></p>
+        <p class="fin-brand emb-only" data-i18n="emb.fin.brand"></p>
+        <p class="fin-thanks emb-only" data-i18n="emb.fin.thanks"></p>
+        <p class="fin-contact emb-only" dir="ltr">Ibtissam Toure · ibtsamsalih@gmail.com · linkedin.com/in/ibtissam-toure-a823172aa</p>
+        <div class="hero-ctas center gen-only">
           <a class="btn btn-primary btn-lg" href="/app" data-i18n="fin.cta1">Try the live demo</a>
           <a class="btn btn-ghost btn-lg" href="/api/docs" data-i18n="fin.cta2">Read the API docs</a>
         </div>
@@ -396,7 +517,7 @@
     <div class="wrap foot-in">
       <div class="foot-brand">
         <div class="logo-plate"><img src="/static/brand/aegis-logo-original.jpg" alt="AEGIS logo" width="200" height="140"></div>
-        <p class="foot-tag"><span data-i18n="brand.tag"></span><br><span lang="ar" dir="rtl">درع</span></p>
+        <p class="foot-tag"><span data-i18n="brand.tag"></span><br><span class="gen-only" lang="ar" dir="rtl">درع</span></p>
       </div>
       <nav class="foot-col" aria-label="Product">
         <h4 data-i18n="ft.product"></h4>
@@ -422,7 +543,15 @@
     </div>
   </footer>
 
+  <div class="pres-ui emb-only" id="pres-ui" aria-hidden="true">
+    <div class="pres-bar"><i id="pres-fill"></i></div>
+    <p class="pres-count" id="pres-count"></p>
+    <p class="pres-hint" id="pres-hint"></p>
+    <p class="pres-keys" data-i18n="emb.present.keys"></p>
+  </div>
+
   <script src="/static/i18n.js"></script>
   <script src="/static/site.js"></script>
+  <script src="/static/embassy.js"></script>
 </body>
 </html>
