@@ -61,3 +61,21 @@ def test_csv_row_with_two_letter_surname_is_replaced(aegis):
     csv = "applicant,city\nIbrahima Ba,Riyadh\nFatou Ndiaye,Jeddah\n"
     d = aegis.evaluate("Count these requests by region.", csv, dry_run=True)
     assert "Ibrahima Ba" not in d.minimized_content and "Fatou Ndiaye" not in d.minimized_content
+
+
+# ------------------------------------------------------------------ 1.3 Arabic name span stops at verbs
+@pytest.mark.parametrize("text,expected", [
+    ("السيد موسى سو حضر الاجتماع في الرياض", "موسى سو"),
+    ("سعادة السفير موسى سو افتتح الحفل", "موسى سو"),
+    ("السيدة فاطو نجاي أكدت الموعد", "فاطو نجاي"),
+    ("الأستاذ خالد العتيبي زار المكتب يوم الأحد", "خالد العتيبي"),
+    ("المهندسة نورة بنت محمد العتيبي طلبت إجازة", "نورة بنت محمد العتيبي"),
+])
+def test_arabic_name_stops_at_verb(text, expected):
+    assert expected in names(text)
+
+
+def test_arabic_sentence_keeps_its_verb_after_minimization(aegis):
+    d = aegis.evaluate("ترجم هذه المذكرة", "السيد موسى سو حضر الاجتماع في الرياض", dry_run=True)
+    assert "حضر الاجتماع" in d.minimized_content
+    assert "موسى" not in d.minimized_content
