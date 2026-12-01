@@ -48,6 +48,7 @@ def documents() -> dict[str, object]:
         "draft": (DEMO_DATA / "draft_statement_en.txt").read_text(encoding="utf-8"),
         "session": [s["prompt"] for s in by["cumulative"]["steps"]],
         "project": by["emb-exposure"]["steps"][0]["content"],
+        "wf": [{"prompt": st["prompt"], "content": st.get("content")} for st in by["emb-workflow"]["steps"]],
     }
 
 
@@ -59,7 +60,7 @@ def runs(docs: dict) -> list[tuple[str, str, object]]:
         ("eval", P["email"], docs["email"]), ("eval", P["invite"], None), ("eval", P["draft"], docs["draft"]),
         ("eval", P["pwdAr"], None), ("eval", P["memoAr"], docs["memo"]), ("eval", P["stats"], docs["csv"]),
         ("session", docs["session"], None), ("eval", P["proj"], docs["project"]),
-    ]
+    ] + [("eval", w["prompt"], w["content"]) for w in docs["wf"]]
 
 
 def execute(a: Aegis, mode: str, prompt, content) -> dict:
