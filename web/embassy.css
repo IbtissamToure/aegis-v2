@@ -101,8 +101,8 @@ html[lang="ar"] .lab-tab { font-family: var(--font-ar); }
 .lintro p { margin: 0 0 12px; color: var(--text-2); font-size: 15.5px; }
 .ltask { margin: 0 0 12px; font-size: 15.5px; color: var(--text); }
 .lwait { color: var(--muted); font-size: 15px; }
-.lab-panel h4 { margin: 10px 0 6px; font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-html[lang="ar"] .lab-panel h4 { letter-spacing: 0; font-size: 14px; text-transform: none; }
+.lab-panel h4, .ex-panel h4 { margin: 10px 0 6px; font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+html[lang="ar"] .lab-panel h4, html[lang="ar"] .ex-panel h4 { letter-spacing: 0; font-size: 14px; text-transform: none; }
 .doc { margin: 0; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: rgba(3, 7, 16, .6); font: 14.5px/1.7 var(--font);
   white-space: pre-wrap; word-break: break-word; color: var(--text); text-align: start; }
 .doc[dir="rtl"] { font-family: var(--font-ar); line-height: 1.9; }
@@ -341,3 +341,131 @@ html.presenting .drules { font-size: 18px; }
 }
 .path-guide { margin-top: 18px; }
 @media (max-height: 820px) { html.presenting .st-group { margin-bottom: 8px; } html.presenting .st-group ul { font-size: 16px; gap: 1px; } html.presenting .path-guide { margin-top: 1.6vh; } }
+
+/* ------------------------------------------------------------ threat intelligence */
+.th-cases { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.th-case { padding: 22px 24px; display: flex; flex-direction: column; gap: 6px; }
+.th-num { margin: 0; font: 700 12.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--bad); }
+html[lang="ar"] .th-num { font-family: var(--font-ar); letter-spacing: 0; font-size: 14px; }
+.th-case h3 { font-size: 22px; margin-bottom: 6px; }
+.th-facts { margin: 0; display: grid; grid-template-columns: minmax(120px, 30%) 1fr; gap: 8px 16px; }
+.th-facts dt { font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--cyan); padding-top: 3px; }
+html[lang="ar"] .th-facts dt { letter-spacing: 0; text-transform: none; font-size: 14px; }
+.th-facts dd { margin: 0; color: var(--text-2); font-size: 15px; line-height: 1.6; }
+.th-note { margin: 16px 0 0; font-size: 14px; color: var(--muted); }
+.th-src { color: var(--text-2); }
+.th-bridge { margin-top: 34px; }
+.th-bridge-msg { margin: 0 0 18px; font-size: clamp(20px, 2vw, 26px); line-height: 1.5; color: #fff; font-weight: 650; padding-inline-start: 18px; border-inline-start: 4px solid var(--cyan); }
+.th-dist { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.th-dist > div { padding: 16px 18px; border-radius: var(--r); display: flex; flex-direction: column; gap: 6px; font-size: 15px; color: var(--text-2); }
+.th-dist b { color: #fff; font-size: 16px; }
+.th-dist-a { border: 1px solid rgba(248, 113, 113, .35); background: rgba(248, 113, 113, .05); }
+.th-dist-b { border: 1px solid rgba(72, 214, 255, .45); background: rgba(72, 214, 255, .06); }
+.th-not { margin: 12px 0 0; font-size: 14.5px; color: #fde68a; }
+.th-risks-h { margin: 22px 0 10px; font-size: 17px; }
+.th-risks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.th-risks li { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, .02); font-size: 14.5px; color: var(--text); line-height: 1.5; }
+
+/* ------------------------------------------------------------ how Aegis protects */
+.pr-table { display: grid; gap: 8px; }
+.pr-row { display: grid; grid-template-columns: minmax(200px, 24%) 1fr 170px; gap: 18px; align-items: center; padding: 14px 18px; border-radius: 12px;
+  border: 1px solid var(--line); background: rgba(255, 255, 255, .02); }
+.pr-row b { font-size: 16.5px; color: #fff; }
+.pr-row > span { color: var(--text-2); font-size: 15px; line-height: 1.6; }
+.pr-headrow { background: none; border-color: transparent; padding-block: 2px; }
+.pr-headrow span { font-size: 12.5px !important; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted) !important; }
+html[lang="ar"] .pr-headrow span { letter-spacing: 0; text-transform: none; font-size: 14px !important; }
+.pr-scope { margin: 18px 0 0; font-size: 15px; color: #fde68a; padding: 12px 16px; border-radius: 10px; border: 1px dashed rgba(251, 191, 36, .4); background: rgba(251, 191, 36, .04); }
+
+/* ------------------------------------------------------------ exposure demonstration */
+.ex { display: grid; grid-template-columns: 290px 1fr; gap: 20px; align-items: start; }
+.ex-stages { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ex-stage button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 12px;
+  border: 1px solid var(--line); background: rgba(255, 255, 255, .02); font-size: 15.5px; color: var(--text-2); }
+.ex-stage button:focus-visible { outline: 2px solid var(--cyan); }
+.ex-stage .ln { width: 28px; height: 28px; flex-shrink: 0; border-radius: 8px; display: grid; place-items: center; font: 700 13px var(--mono); color: var(--cyan); background: rgba(72, 214, 255, .1); }
+.ex-stage.done .ln { color: #04101f; background: var(--ok); }
+.ex-stage.cur button { color: #fff; border-color: rgba(72, 214, 255, .55); background: linear-gradient(135deg, rgba(47, 116, 224, .24), rgba(72, 214, 255, .05)); }
+.ex-panel { padding: 22px 24px; min-height: 400px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; min-width: 0; }
+.ex-panel > * { margin: 0; }
+.ex-panel h3 { font-size: 20px; }
+.ex-panel > p { color: var(--text-2); font-size: 15.5px; }
+.ex-panel .doc, .ex-panel .dbody { width: 100%; }
+.ex-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; width: 100%; max-width: 560px; }
+.ex-checks li { display: grid; grid-template-columns: 24px 1fr auto; gap: 10px; align-items: center; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); font-size: 15px; }
+.ex-checks i { font-style: normal; color: var(--ok); font-weight: 800; }
+.ex-checks .ms { font: 600 13px var(--mono); color: var(--muted); }
+.dfound.chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.dfound.chips li { padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(255, 255, 255, .03); font-size: 14px; }
+.ex-warn { display: flex; gap: 14px; align-items: flex-start; width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(251, 191, 36, .5); background: rgba(251, 191, 36, .08); }
+.ex-warn-i { width: 30px; height: 30px; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center; background: var(--warn); color: #04101f; font-weight: 900; }
+.ex-warn ul { margin: 0; padding-inline-start: 18px; display: grid; gap: 6px; color: #fde68a; font-size: 15.5px; }
+.ex-changes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; width: 100%; }
+.ex-changes li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14.5px; color: var(--text-2); }
+.ex-type { min-width: 130px; }
+.ex-changes mark { color: inherit; border-radius: 3px; padding: 0 4px; }
+.ex-lvl { font-size: 12.5px; color: var(--muted); }
+.ex-nav { margin-top: 4px !important; }
+
+/* ------------------------------------------------------------ government institutions */
+.gv { display: flex; flex-direction: column; align-items: flex-start; }
+.gv h2 { max-width: 1000px; }
+.gv-lead { margin-top: 14px; }
+.gv-tiles { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; width: 100%; }
+.gv-tile { padding: 16px; display: flex; flex-direction: column; gap: 10px; font-size: 15.5px; font-weight: 550; }
+.gv-aegis { margin: 22px 0 0; font-size: 19px; color: #fff; max-width: 1000px; }
+.gv-close { margin-top: 26px; width: 100%; padding: 24px 28px; border-radius: var(--r); border: 1px solid rgba(72, 214, 255, .35);
+  background: linear-gradient(135deg, rgba(47, 116, 224, .2), rgba(143, 124, 255, .08)); }
+.gv-close-msg { margin: 0; font-size: clamp(20px, 2vw, 28px); line-height: 1.45; color: #fff; font-weight: 700; }
+.gv-close-d { margin: 10px 0 0; font-size: 16px; color: var(--text-2); }
+
+@media (max-width: 1100px) {
+  .th-cases, .th-dist, .ex, .ex-changes { grid-template-columns: 1fr; }
+  .th-risks, .gv-tiles { grid-template-columns: repeat(2, 1fr); }
+  .pr-row { grid-template-columns: 1fr; gap: 6px; }
+  .pr-headrow { display: none; }
+}
+@media (max-width: 720px) { .th-facts { grid-template-columns: 1fr; gap: 2px; } .th-facts dd { margin-bottom: 8px; } }
+
+/* presentation: threats shows one item at a time (case 1, case 2, bridge) */
+html.presenting #threats .th-cases { grid-template-columns: 1fr; }
+html.presenting #threats .th-item:not(.cur) { display: none; }
+html.presenting #threats[data-sub="3"] .th-cases-foot { display: none; }
+html.presenting #threats .th-bridge { margin-top: 0; }
+html.presenting .th-case h3 { font-size: clamp(24px, 2vw, 32px); }
+html.presenting .th-facts dd { font-size: 20px; }
+html.presenting .th-facts dt { font-size: 14px; }
+html.presenting .th-note { font-size: 15px; }
+html.presenting .th-dist > div { font-size: 19px; } html.presenting .th-dist b { font-size: 20px; }
+html.presenting .th-risks li { font-size: 17px; } html.presenting .th-not { font-size: 17px; }
+html.presenting .pr-row b { font-size: 20px; } html.presenting .pr-row > span { font-size: 19px; }
+html.presenting .pr-scope { font-size: 17px; }
+html.presenting .ex-stage button { font-size: 18px; padding: 1.2vh 14px; }
+html.presenting .ex-panel { min-height: 0; }
+html.presenting .ex-panel > p, html.presenting .ex-warn ul, html.presenting .ex-checks li { font-size: 20px; }
+html.presenting .ex-panel h3 { font-size: 22px; }
+html.presenting .ex-changes li { font-size: 17px; }
+html.presenting .gv-tile { font-size: 18px; } html.presenting .gv-aegis { font-size: 22px; } html.presenting .gv-close-d { font-size: 19px; }
+@media (max-height: 820px) {
+  html.presenting #threats .th-head .lead { display: none; }
+  html.presenting #threats[data-sub="3"] .th-head h2 { font-size: clamp(24px, 2.4vw, 30px); }
+  html.presenting .th-case { padding: 1.8vh 22px; gap: 4px; }
+  html.presenting .th-facts { gap: 6px 16px; }
+  html.presenting .th-facts dd { font-size: 18px; line-height: 1.5; }
+  html.presenting .th-risks-h { margin: 1.6vh 0 8px; }
+  html.presenting .pr-row { padding: 1vh 16px; }
+  html.presenting .pr-row > span { font-size: 17px; line-height: 1.5; }
+  html.presenting #exposure .lab-head h2 { font-size: clamp(24px, 2.4vw, 32px); }
+  html.presenting .ex-panel { padding: 16px 20px; gap: 9px; }
+  html.presenting .ex-panel > p, html.presenting .ex-checks li { font-size: 18px; }
+  html.presenting .ex-checks li { padding: 5px 12px; }
+  html.presenting .gv-close { margin-top: 2vh; padding: 2vh 24px; }
+  html.presenting .gv-aegis { margin-top: 1.8vh; font-size: 20px; }
+  html.presenting .gv-tile { padding: 1.4vh 14px; font-size: 17px; }
+}
+@media (max-height: 820px) {
+  html.presenting #exposure .lab-head { margin-bottom: 6px; }
+  html.presenting .ex-panel .doc { font-size: 16px; line-height: 1.55; }
+  html.presenting .ex-panel h4 { margin: 2px 0 4px; }
+  html.presenting .ex-stage button { padding: .9vh 12px; font-size: 17px; }
+}

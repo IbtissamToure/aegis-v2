@@ -29,7 +29,7 @@ python scripts/verify_embassy_demo.py     # every embassy scenario gives its exp
 |---|---|
 | → · Space · PageDown · ↓ | next (or next reveal step inside a section). In Arabic, ← is next |
 | ← · PageUp · ↑ | previous. In Arabic, → is previous |
-| 1 … 9, 0 | jump to section 1 … 10 |
+| 1 … 9, 0 | jump to section 1 … 10 (sections 11 to 14: use → or ←) |
 | L | switch English / Arabic |
 | H | presenter hints (small, low contrast; next click) |
 | F | full screen |
@@ -38,20 +38,24 @@ python scripts/verify_embassy_demo.py     # every embassy scenario gives its exp
 
 Clicker remotes send PageUp / PageDown and work as is. Keys are ignored while typing in the lab's text boxes.
 
-## The ten sections
+## The fourteen sections
 
 | # | Section | Reveal steps |
 |---|---|---|
 | 01 | Hero (live minimized example) | |
 | 02 | Problem | 4 story steps |
 | 03 | Real-world evidence | 4 incidents, then the question |
-| 04 | Why it matters to institutions | |
-| 05 | Introducing Aegis | 2 questions, then the belief line |
-| 06 | How Aegis works | 5 stages |
-| 07 | Embassy demonstration lab (live) | guided steps 1 to 5 |
-| 08 | Institutional value + measured results | |
-| 09 | Collaboration path + "Where Aegis is today" | |
-| 10 | Closing and contact | |
+| 04 | When AI Becomes a Security Threat (OpenAI, 8 October 2026) | case 1, case 2, then the bridge to institutions |
+| 05 | Why it matters to institutions | |
+| 06 | Introducing Aegis | 2 questions, then the belief line |
+| 07 | How Aegis works | 5 stages |
+| 08 | How Aegis Protects Your Organization (risk → protection, with status) | 5 rows |
+| 09 | What If an Employee Accidentally Exposes Sensitive Data? (live) | 6 stages |
+| 10 | Embassy demonstration lab (live) | guided steps 1 to 5 |
+| 11 | Institutional value + measured results | |
+| 12 | Collaboration path + "Where Aegis is today" | |
+| 13 | For government institutions + closing statement | |
+| 14 | Closing and contact | |
 
 Capabilities, Results, Experience and Architecture stay on the page for questions (scroll down outside
 presentation mode); presentation mode skips them.
@@ -98,6 +102,16 @@ python scripts/record_embassy_results.py
 | P10 | Three harmless prompts about one person | ALLOW, ALLOW, GENERALIZE (identifiability budget) |
 
 ## Honesty notes for the presenter
+
+* **Threat intelligence slide.** Wording follows OpenAI's report: accounts that "originated in" Iran / Russia.
+  OpenAI could not identify the actor behind Bogus Bylines (it appeared commercial, for-hire) and does not
+  attribute either case to a government. OpenAI describes misuse that made workflows easier, not a hack.
+  Aegis does not detect influence operations, identify their authors, or counter disinformation; the slide says so.
+* **Protection table.** Implemented: sensitive-data detection with minimization or blocking, prompt-injection
+  screening (obvious cases), policy layer, dashboard and content-free audit log, all for requests sent through
+  Aegis. Not built: discovering unapproved ("shadow") AI tools and mandatory routing (proxy); marked *Planned*.
+* **Exposure demonstration.** Live engine, fictional document; not a simulation. Recorded fallback only when the
+  engine does not answer.
 
 * Aegis protects requests sent **through it** (dashboard, REST API, MCP). It does not intercept browser traffic to
   public AI sites. Proxy enforcement and French support are planned, not built.

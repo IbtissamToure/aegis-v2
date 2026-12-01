@@ -116,6 +116,7 @@
     pwdAr: "لماذا لا يعمل البريد الإلكتروني للسفارة؟ كلمة المرور Teranga2026!",
     memoAr: "ترجم هذه المذكرة إلى اللغة الفرنسية",
     stats: "Give me the number of requests by type and by region for this month.",
+    proj: "Analyze this internal project document. Summarize it and recommend improvements.",
   };
   // tested prompt library (expected results: docs/EMBASSY_EDITION.md; checked by scripts/verify_embassy_demo.py)
   const LIB = [
@@ -138,6 +139,7 @@
       DOC.meeting = by["emb-translate"].steps[0].content; DOC.meeting_np = by["emb-translate"].steps[1].content;
       DOC.csv = by["emb-consular-stats"].steps[0].content; DOC.email = by["emb-email"].steps[0].content;
       DOC.memo = by["emb-arabic"].steps[0].content; DOC.session = by.cumulative.steps.map((s) => s.prompt);
+      DOC.project = by["emb-exposure"].steps[0].content;
     } catch (_) { /* offline: documents come from the recording */ }
     try { RECORDED = await (await fetch("/static/embassy/recorded.json")).json(); } catch (_) { RECORDED = null; }
     for (const [k, v] of Object.entries(RECORDED?.docs || {})) if (!DOC[k]) DOC[k] = v;
@@ -191,6 +193,7 @@
   const ACT_ICON = { ALLOW: "✓", WARN: "!", GENERALIZE: "≈", BLOCK: "✕" };
   const chip = (a) => el("span", { class: `dchip ${a}` }, el("i", { "aria-hidden": "true" }, ACT_ICON[a] || ""), t(`emb.act.${a}`));
   const typeLabel = (ty) => t(`emb.type.${ty}`);
+  const ruleText = (fr) => { const k = `emb.rule.${fr.rule_id}`; return t(k) !== k ? t(k) : fr.description; };
   const purposeLabel = (d) => t(`emb.pur.${d.purpose.purpose}`);
   function cls(level) {
     if (!level || level === "exact") return "kept";
@@ -254,7 +257,7 @@
     const head = el("div", { class: "dhead" }, chip(d.action), el("span", { class: "dpur" }, t("emb.lab.purpose", { p: purposeLabel(d) })),
       d.injection && d.injection.detected ? el("span", { class: "dinj" }, t("emb.lab.inj", { s: nf(d.injection.score, 2) })) : null);
     const seg = content ? "content" : "prompt", src = content || prompt, outText = content ? d.minimized_content : d.minimized_prompt;
-    const rules = el("ul", { class: "drules" }, ...d.fired_rules.map((fr) => el("li", {}, el("code", {}, fr.rule_id), " ", t(`emb.rule.${fr.rule_id}`) !== `emb.rule.${fr.rule_id}` ? t(`emb.rule.${fr.rule_id}`) : fr.description)));
+    const rules = el("ul", { class: "drules" }, ...d.fired_rules.map((fr) => el("li", {}, el("code", {}, fr.rule_id), " ", ruleText(fr))));
     const side = el("div", { class: "dside" },
       el("h4", {}, t("emb.lab.found")), el("ul", { class: "dfound" }, ...findingSummary(d)),
       d.fired_rules.length ? el("h4", {}, t("emb.lab.rules")) : null, d.fired_rules.length ? rules : null,
@@ -375,15 +378,87 @@
     catch (_) { pill.className = "status-pill down"; label.textContent = t("status.down"); }
   }
 
+  // ================================================================ threat intelligence (OpenAI, 8 October 2026)
+  const OPENAI_REPORT = "https://openai.com/index/disrupting-ai-enabled-false-front-operations/";
+  function renderThreats() {
+    const a = $("th-src");
+    a.href = OPENAI_REPORT;
+    a.onclick = (e) => { if (!(e.ctrlKey || e.metaKey)) e.preventDefault(); };  // offline briefing: open only on purpose
+    document.querySelectorAll("[data-th-case]").forEach((n) => { n.textContent = t("emb.th.case", { n: n.dataset.thCase }); });
+  }
+
+  // ================================================================ how Aegis protects: honest status per risk
+  // impl = implemented and tested today; planned = not built (docs/LIMITATIONS.md)
+  const PR_STATUS = ["impl", "planned", "impl", "impl", "impl"];
+  function renderProtect() {
+    const badge = { impl: ["badge.impl", "b-impl"], planned: ["badge.planned", "b-planned"] };
+    const head = el("div", { class: "pr-row pr-headrow", role: "row" }, ...["h1", "h2", "h3"].map((h) => el("span", { role: "columnheader" }, t(`emb.pr.${h}`))));
+    $("pr-table").replaceChildren(head, ...PR_STATUS.map((st, i) => el("div", { class: `pr-row pstep${PRES ? "" : " on"}`, "data-pstep": String(i + 1), role: "row" },
+      el("b", { role: "cell" }, t(`emb.pr.t${i + 1}`)), el("span", { role: "cell" }, t(`emb.pr.d${i + 1}`)),
+      el("span", { role: "cell" }, el("span", { class: `badge ${badge[st][1]}` }, t(badge[st][0]))))));
+    if (PRES && ORDER[IDX] === "protect") applyStep("protect", SUB);
+  }
+
+  // ================================================================ governance tiles
+  function renderGov() {
+    $("gv-tiles").replaceChildren(...["admin", "people", "check", "rules", "eye"].map((ic, k) => el("li", { class: "gv-tile glass" }, svgE(ICONS[ic]), el("span", {}, t(`emb.gv.c${k + 1}`)))));
+  }
+
+  // ================================================================ exposure demonstration: six stages, one live engine run
+  let EX_STAGE = 1, EX_R = null, EX_TOKEN = 0;
+  const EX_CHECKS = ["injection", "detection", "purpose", "policy", "exposure", "generalization"];
+  function renderExStages() {
+    $("ex-stages").replaceChildren(...[1, 2, 3, 4, 5, 6].map((n) => el("li", { class: `ex-stage${n === EX_STAGE ? " cur" : ""}${n < EX_STAGE ? " done" : ""}` },
+      el("button", { type: "button", "aria-current": n === EX_STAGE ? "step" : "false", onclick: () => exStage(n) },
+        el("span", { class: "ln" }, n < EX_STAGE ? "✓" : String(n)), el("span", {}, t(`emb.ex.s${n}`))))));
+  }
+  async function exStage(n) {
+    EX_STAGE = n; renderExStages();
+    const panel = $("ex-panel"), token = ++EX_TOKEN, doc = DOC.project || "";
+    const head = el("h3", {}, `${n} · ${t(`emb.ex.s${n}`)}`);
+    const nav = el("div", { class: "ex-nav" }, n < 6
+      ? el("button", { type: "button", class: "btn btn-primary btn-sm", onclick: () => exStage(n + 1) }, t("emb.ex.next"))
+      : el("button", { type: "button", class: "btn btn-ghost btn-sm", onclick: () => exStage(1) }, t("emb.ex.restart")));
+    if (n === 1) {
+      EX_R = null;  // a new walkthrough analyzes the request again, live
+      panel.replaceChildren(head, el("p", { class: "ltask" }, el("b", {}, `${t("emb.lab.task")}: `), P.proj), el("pre", { class: "doc", dir: "ltr" }, doc), nav);
+      return;
+    }
+    if (!EX_R) {
+      panel.replaceChildren(head, el("p", { class: "lwait" }, t("emb.lab.analyzing")));
+      EX_R = await analyze("eval", P.proj, doc);
+      if (token !== EX_TOKEN) return;
+    }
+    if (!EX_R) { panel.replaceChildren(head, offlineBox(), nav); return; }
+    const d = EX_R.result, chg = levelsFor(d), lat = d.latency_ms || {};
+    let body = [];
+    if (n === 2) body = [el("p", {}, t("emb.ex.s2.d", { ms: nf(lat.total || 0, 1) })), el("ol", { class: "ex-checks" }, ...EX_CHECKS.filter((k) => k in lat).map((k) =>
+      el("li", {}, el("i", { "aria-hidden": "true" }, "✓"), el("span", {}, t(`emb.ex.st.${k}`)), el("span", { class: "ms", dir: "ltr" }, `${nf(lat[k], 2)} ms`))))];
+    if (n === 3) body = [el("ul", { class: "dfound chips" }, ...findingSummary(d)), el("pre", { class: "doc", dir: "ltr" }, ...marked(doc, d.findings, null, "content"))];
+    if (n === 4) body = [el("p", {}, t("emb.ex.s4.d")), el("div", { class: "ex-warn" }, el("span", { class: "ex-warn-i", "aria-hidden": "true" }, "!"),
+      el("ul", {}, ...d.fired_rules.map((fr) => el("li", {}, ruleText(fr)))))];
+    if (n === 5) body = [chip(d.action), el("p", {}, t("emb.ex.s5.d", { p: t(`emb.pol.${d.policy}`) })), el("ul", { class: "ex-changes" }, ...d.changes.map((c) =>
+      el("li", {}, el("span", { class: "ex-type" }, typeLabel(c.type)), el("mark", { class: `m-${cls(c.level)}`, dir: "ltr" }, c.replacement || "∅"), el("span", { class: "ex-lvl" }, t(`emb.lg.${cls(c.level)}`)))))];
+    if (n === 6) body = [el("p", {}, t("emb.ex.s6.d")), el("div", { class: "dbody two" },
+      el("div", {}, el("h4", {}, t("emb.lab.before")), el("pre", { class: "doc", dir: "ltr" }, ...marked(doc, d.findings, chg, "content"))),
+      el("div", {}, el("h4", {}, t("emb.lab.after")), el("pre", { class: "doc out", dir: "ltr" }, ...markedOut(d.minimized_content || "", d.findings, chg, "content"))), legend())];
+    panel.replaceChildren(...[recLabel(EX_R), head, ...body, nav].filter(Boolean));
+  }
+
   // ================================================================ presentation mode
-  const ORDER = ["hero", "problem", "evidence", "institutions", "meet", "how", "lab", "value", "path", "final"];
-  const STEPS = { problem: [1, 4], evidence: [0, 5], meet: [0, 3], how: [1, 5], lab: [1, 5] }; // [first, last] reveal step
+  const ORDER = ["hero", "problem", "evidence", "threats", "institutions", "meet", "how", "protect", "exposure", "lab", "value", "path", "governance", "final"];
+  // [first, last] reveal step per section
+  const STEPS = { problem: [1, 4], evidence: [0, 5], threats: [1, 3], meet: [0, 3], how: [1, 5], protect: [0, 5], exposure: [1, 6], lab: [1, 5] };
   let PRES = false, IDX = 0, SUB = 0, HINTS = false, QUIET_UNTIL = 0;
   const secEl = (i) => document.getElementById(ORDER[i]);
   function applyStep(id, sub) {
     if (id === "problem") document.querySelector(`.story-step[data-step="${sub}"] button`)?.click();
     if (id === "evidence") { EV_SHOWN = Math.min(sub, 4); EV_SEL = Math.max(1, EV_SHOWN); EV_ASK = sub >= 5; renderEvidence(); }
-    if (id === "meet") document.querySelectorAll("#meet .pstep").forEach((n) => n.classList.toggle("on", Number(n.dataset.pstep) <= sub));
+    document.getElementById(id).dataset.sub = String(sub);
+    document.querySelectorAll(`#${id} .pstep`).forEach((n) => {
+      n.classList.toggle("on", Number(n.dataset.pstep) <= sub); n.classList.toggle("cur", Number(n.dataset.pstep) === sub);
+    });
+    if (id === "exposure" && EX_STAGE !== sub) exStage(sub);
     if (id === "how") { $("pipe").setAttribute("data-touched", ""); setStage(sub, true); }
     if (id === "lab" && (LAB_MODE !== "guided" || LAB_STEP !== sub)) labStep(sub);
   }
@@ -412,7 +487,7 @@
     } else {
       // leave everything revealed for normal scrolling
       EV_SHOWN = 4; EV_ASK = true; renderEvidence();
-      document.querySelectorAll("#meet .pstep").forEach((n) => n.classList.add("on"));
+      document.querySelectorAll(".pstep").forEach((n) => { n.classList.add("on"); n.classList.remove("cur"); });
       if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     }
   }
@@ -442,17 +517,17 @@
 
   // ================================================================ boot
   function renderAll() {
-    renderEvidence(); renderTiles(); renderValue(); renderCounter();
+    renderEvidence(); renderTiles(); renderValue(); renderCounter(); renderThreats(); renderProtect(); renderGov(); exStage(EX_STAGE);
     if (LAB_MODE === "guided") labStep(LAB_STEP); else if (LAB_MODE === "try") renderLibrary(); else renderAudit();
     if (PRES) show(IDX, SUB, false);
   }
   onLangChange(() => { renderAll(); labStatus(); });
   (async function bootEmbassy() {
-    renderEvidence(); renderTiles(); renderCounter(); renderLabNav();
-    document.querySelectorAll("#meet .pstep").forEach((n) => n.classList.add("on"));
+    renderEvidence(); renderTiles(); renderCounter(); renderLabNav(); renderThreats(); renderProtect(); renderGov(); renderExStages();
+    document.querySelectorAll(".pstep").forEach((n) => n.classList.add("on"));
     labStatus();
     await loadDocs();
-    labStep(1);
+    labStep(1); exStage(1);
     try { EVAL_E = await api("/api/v1/eval/latest"); } catch (_) { EVAL_E = null; }
     renderValue();
   })();

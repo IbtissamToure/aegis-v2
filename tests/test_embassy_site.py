@@ -96,3 +96,19 @@ def test_lab_prompts_match_the_recording_script():
     js = (WEB / "embassy.js").read_text(encoding="utf-8")
     for text in PROMPTS.values():
         assert json.dumps(text, ensure_ascii=False) in js, text
+
+
+def test_threat_section_keeps_openai_attribution_and_scope():
+    """The threat-intelligence cases use OpenAI's hedged wording, and Aegis's scope is stated, not overclaimed."""
+    en, ar = _blocks()
+    get = lambda block, k: re.search(rf'"{re.escape(k)}": "([^"]*)"', block).group(1)
+    assert "originated in Iran" in get(en, "emb.th.c1.origin") and "could not identify the actor" in get(en, "emb.th.c1.origin")
+    assert "originated in Russia" in get(en, "emb.th.c2.origin")
+    assert "نشأت في إيران" in get(ar, "emb.th.c1.origin") and "نشأت في روسيا" in get(ar, "emb.th.c2.origin")
+    assert "does not detect influence operations" in get(en, "emb.th.not")
+    assert "not a breach" in get(en, "emb.th.note")
+    assert "does not monitor every employee" in get(en, "emb.pr.scope") and "no tool blocks all data leakage" in get(en, "emb.pr.scope")
+    js = (WEB / "embassy.js").read_text(encoding="utf-8")
+    assert 'const PR_STATUS = ["impl", "planned", "impl", "impl", "impl"];' in js  # shadow AI discovery is not built
+    assert "planned, not built" in get(en, "emb.pr.d2")
+    assert "https://openai.com/index/disrupting-ai-enabled-false-front-operations/" in js
