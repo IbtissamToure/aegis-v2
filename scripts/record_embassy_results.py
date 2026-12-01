@@ -33,6 +33,7 @@ PROMPTS = {
     "pwdAr": "لماذا لا يعمل البريد الإلكتروني للسفارة؟ كلمة المرور Teranga2026!",
     "memoAr": "ترجم هذه المذكرة إلى اللغة الفرنسية",
     "stats": "Give me the number of requests by type and by region for this month.",
+    "proj": "Analyze this internal project document. Summarize it and recommend improvements.",
 }
 
 
@@ -46,6 +47,7 @@ def documents() -> dict[str, object]:
         "memo": by["emb-arabic"]["steps"][0]["content"],
         "draft": (DEMO_DATA / "draft_statement_en.txt").read_text(encoding="utf-8"),
         "session": [s["prompt"] for s in by["cumulative"]["steps"]],
+        "project": by["emb-exposure"]["steps"][0]["content"],
     }
 
 
@@ -56,7 +58,7 @@ def runs(docs: dict) -> list[tuple[str, str, object]]:
         ("eval", P["task"], docs["meeting"]), ("eval", P["task"], docs["meeting_np"]), ("sim", P["task"], docs["meeting_np"]),
         ("eval", P["email"], docs["email"]), ("eval", P["invite"], None), ("eval", P["draft"], docs["draft"]),
         ("eval", P["pwdAr"], None), ("eval", P["memoAr"], docs["memo"]), ("eval", P["stats"], docs["csv"]),
-        ("session", docs["session"], None),
+        ("session", docs["session"], None), ("eval", P["proj"], docs["project"]),
     ]
 
 

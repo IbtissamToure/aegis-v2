@@ -16,3 +16,4 @@ office, programme or event.
 | `email_hidden_instruction.txt` | Email with a hidden instruction for an AI assistant (expect BLOCK) |
 | `memo_ar.txt` | Arabic memo for translation into French |
 | `draft_statement_en.txt` | Draft statement marked confidential (expect WARN) |
+| `project_document_en.txt` | Restricted internal project document for the exposure demonstration (expect GENERALIZE + confidentiality warning) |
