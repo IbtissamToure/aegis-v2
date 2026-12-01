@@ -135,3 +135,17 @@ def test_arabic_surname_only_mention_gets_same_placeholder(aegis):
 def test_shared_surname_is_not_linked_to_either_person(aegis):
     d = aegis.evaluate("Mr. Amadou Diallo and Ms. Awa Diallo attended. Diallo will report.", dry_run=True)
     assert "[PERSON_1]" in d.minimized_prompt and "[PERSON_2]" in d.minimized_prompt
+
+
+# ------------------------------------------------------------------ 1.8 organizational units are not people
+@pytest.mark.parametrize("text,person", [
+    ("Ms. Fatou Ndiaye (Consular Section, 0551234567) confirmed the visit.", "Fatou Ndiaye"),
+    ("Regards, Protocol Office", None),
+    ("Please contact the Visa Section, or the Cultural Affairs desk.", None),
+    ("Ms. Awa Diop (Political Section) and Mr. Moussa Sow (Press Office)", "Awa Diop"),
+])
+def test_org_units_are_not_names(text, person):
+    found = names(text)
+    assert not any(w in " ".join(found) for w in ("Section", "Office", "Affairs", "Visa"))
+    if person:
+        assert person in found

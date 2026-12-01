@@ -180,7 +180,11 @@ _EN_NOT_NAME = set(["The", "This", "That", "These", "Those", "In", "On", "At", "
                     "Company", "Bank", "Ministry", "University", "Street", "Road", "Q1", "Q2", "Q3", "Q4", "AI", "HR", "IT", "Is", "Was",
                     "Has", "Have", "Also", "Then", "Now", "Today", "Hello", "Hi", "Dear", "Thanks", "Regards", "Best", "Kind", "Report",
                     "Meeting", "Email", "Subject", "Note", "Notes", "Ignore", "Customer", "Client", "Employee", "Manager", "Director",
-                    "Analyst", "Engineer", "Specialist", "Intern", "Senior", "Head", "Chief", "Vice", "President", "Mr", "Mrs", "Ms", "Dr"]
+                    "Analyst", "Engineer", "Specialist", "Intern", "Senior", "Head", "Chief", "Vice", "President", "Mr", "Mrs", "Ms", "Dr",
+                    # organizational units of embassies and administrations ("Consular Section", "Protocol Office")
+                    "Section", "Unit", "Division", "Service", "Services", "Directorate", "Bureau", "Desk", "Affairs", "Consular",
+                    "Protocol", "Chancery", "Embassy", "Consulate", "Mission", "Delegation", "Committee", "Secretariat", "Registry",
+                    "Cultural", "Administrative", "Political", "Economic", "Press", "Visa", "Visas", "Passport", "Passports"]
                    + [m.capitalize() for m in _MONTHS_EN] + [c for _, en, _ in L.CITIES.values() for c in en]
                    + [d for _, en, _ in L.DEPARTMENTS.values() for d in en])
 _FIRST_EN = set(L.FIRST_NAMES_EN)
