@@ -149,3 +149,41 @@ def test_org_units_are_not_names(text, person):
     assert not any(w in " ".join(found) for w in ("Section", "Office", "Affairs", "Visa"))
     if person:
         assert person in found
+
+
+# ------------------------------------------------------------------ 1.6 purpose contracts for diplomatic work
+def test_translation_contract_keeps_facts_and_removes_contacts(aegis):
+    d = aegis.evaluate("Translate this meeting summary into French.",
+                       "Meeting summary, 14 October. Attendees: Mr. Amadou Diallo (Counsellor).\n"
+                       "Mr. Amadou Diallo can be reached at 0551234567. Backlog: 42 files. Visit to Jeddah on 3 November.",
+                       dry_run=True)
+    assert d.purpose.purpose == "translation"
+    c = d.minimized_content
+    assert "14 October" in c and "3 November" in c and "42 files" in c and "Counsellor" in c
+    assert "Diallo" not in c and "0551234567" not in c and "Jeddah" not in c
+
+
+def test_arabic_translation_request(aegis):
+    d = aegis.evaluate("ترجم هذه المذكرة إلى اللغة الفرنسية",
+                       "السيد موسى سو حضر الاجتماع في الرياض يوم 12 نوفمبر، ورقم جواله 0551234567 ورقم جوازه A01234567. سري للغاية.",
+                       dry_run=True)
+    assert d.purpose.purpose == "translation"
+    c = d.minimized_content
+    assert "حضر الاجتماع" in c and "12 نوفمبر" in c
+    assert "موسى" not in c and "0551234567" not in c and "A01234567" not in c and "الرياض" not in c
+
+
+def test_consular_case_summary_contract(aegis):
+    d = aegis.evaluate("Summarize this consular case.", "Applicant Awa Diop, passport A01234567, asked for a passport renewal "
+                       "on 12 November 2026 in Riyadh. Phone 0551234567.", dry_run=True)
+    assert d.purpose.purpose == "consular_case_summary"
+    c = d.minimized_content
+    assert "passport renewal" in c and "November" in c and "12 November" not in c  # date -> month
+    assert "Awa Diop" not in c and "A01234567" not in c and "0551234567" not in c and "Riyadh" not in c
+
+
+def test_correspondence_summary_contract(aegis):
+    d = aegis.evaluate("Summarize this letter in three points.", "Dear colleagues, Ms. Fatou Ndiaye (fatou.ndiaye@example.org) "
+                       "will lead the visit on 3 November.", dry_run=True)
+    assert d.purpose.purpose == "correspondence_summary"
+    assert "3 November" in d.minimized_content and "example.org" not in d.minimized_content and "Ndiaye" not in d.minimized_content

@@ -48,9 +48,33 @@
 {"text": "Check this contract for termination conditions", "purpose": "contract_review"}
 {"text": "Write a poem about teamwork", "purpose": "general"}
 {"text": "Plan a team lunch for next Thursday", "purpose": "general"}
-{"text": "Translate this paragraph to Arabic", "purpose": "general"}
+{"text": "Translate this paragraph to Arabic", "purpose": "translation"}
 {"text": "اقترح أفكار لفعالية اليوم الوطني", "purpose": "general"}
 {"text": "اكتب رسالة شكر للفريق", "purpose": "general"}
 {"text": "Give me tips for a better morning routine", "purpose": "general"}
 {"text": "Draft an agenda for tomorrow's kickoff", "purpose": "general"}
 {"text": "Summarize this article about renewable energy", "purpose": "general"}
+{"text": "Translate this meeting summary into French", "purpose": "translation"}
+{"text": "Can you put this paragraph in English for our partners?", "purpose": "translation"}
+{"text": "Translate the invitation card into Arabic", "purpose": "translation"}
+{"text": "I need a French version of this note", "purpose": "translation"}
+{"text": "ترجم هذا الخطاب إلى اللغة الفرنسية", "purpose": "translation"}
+{"text": "أريد ترجمة هذه الفقرة إلى الإنجليزية", "purpose": "translation"}
+{"text": "ترجم جدول الزيارة إلى العربية", "purpose": "translation"}
+{"text": "ما هي ترجمة هذا النص بالفرنسية؟", "purpose": "translation"}
+{"text": "Summarize this letter from the ministry in three points", "purpose": "correspondence_summary"}
+{"text": "Draft a reply to this memo about the visit schedule", "purpose": "correspondence_summary"}
+{"text": "What are the key requests in this note verbale?", "purpose": "correspondence_summary"}
+{"text": "Summarize the correspondence we received this week", "purpose": "correspondence_summary"}
+{"text": "لخص هذه المراسلة في ثلاث نقاط", "purpose": "correspondence_summary"}
+{"text": "اكتب ردا على الخطاب الوارد من المكتب", "purpose": "correspondence_summary"}
+{"text": "ما أهم ما ورد في المذكرة الشفوية؟", "purpose": "correspondence_summary"}
+{"text": "لخص التعميم الأخير للموظفين", "purpose": "correspondence_summary"}
+{"text": "Summarize this consular case for the head of section", "purpose": "consular_case_summary"}
+{"text": "Which passport renewal requests are still pending?", "purpose": "consular_case_summary"}
+{"text": "Prepare a short note on this civil registration file", "purpose": "consular_case_summary"}
+{"text": "Summarize the applicant's request for a travel document", "purpose": "consular_case_summary"}
+{"text": "لخص طلب تجديد الجواز المرفق", "purpose": "consular_case_summary"}
+{"text": "ما حالة طلبات البطاقة القنصلية لهذا الأسبوع؟", "purpose": "consular_case_summary"}
+{"text": "جهز ملخصا لملف الأحوال المدنية", "purpose": "consular_case_summary"}
+{"text": "لخص طلب تصديق الوثائق المقدم", "purpose": "consular_case_summary"}

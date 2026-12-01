@@ -99,6 +99,49 @@ purposes:
       department: exact
       project_codename: pseudonym
 
+  translation:
+    label: Translation
+    description: Translate a text into another language. Facts the sentence carries stay; who and how to contact them do not.
+    keywords:
+      en: [translate, translation, translating, into french, into english, into arabic, in french, in arabic, to french, to arabic, to english]
+      ar: [ترجم, ترجمة, ترجمه, فرنسية, انجليزية, انكليزية, الى العربية, اللغة الفرنسية, اللغة الانجليزية]
+    needs:
+      date: exact
+      money_amount: exact
+      salary: range
+      job_title: exact
+      department: exact
+      person_name: pseudonym
+      city: region
+      nationality: exact
+      project_codename: pseudonym
+
+  correspondence_summary:
+    label: Correspondence summary
+    description: Summarize or reply to letters, memos, emails and diplomatic notes.
+    keywords:
+      en: [correspondence, letter, letters, memo, memorandum, note verbale, circular, this email, these emails, the email, reply to this letter, mail thread]
+      ar: [مراسلة, مراسلات, خطاب, مذكرة, مذكرة شفوية, تعميم, هذا البريد, الرسائل الواردة]
+    needs:
+      person_name: pseudonym
+      date: exact
+      department: exact
+      job_title: exact
+      city: region
+      project_codename: pseudonym
+
+  consular_case_summary:
+    label: Consular case summary
+    description: Summarize consular requests (renewals, registrations, legalizations) without the applicant's identity.
+    keywords:
+      en: [consular, consular case, passport renewal, renewal request, visa application, civil registration, consular card, legalization, legalisation, travel document, applicant, applicants]
+      ar: [قنصلي, قنصلية, الشؤون القنصلية, تجديد الجواز, تجديد جواز, طلب تاشيرة, الاحوال المدنية, تصديق, البطاقة القنصلية, وثيقة سفر, مقدم الطلب]
+    needs:
+      date: month
+      nationality: exact
+      city: region
+      person_name: pseudonym
+
   general:
     label: General / unrecognized task
     description: Safe default when the purpose cannot be determined.
