@@ -120,6 +120,16 @@ GENDER_TERMS = {
 HONORIFICS_EN = ["Mr", "Mrs", "Ms", "Miss", "Dr", "Eng", "Prof", "Sheikh", "Mr.", "Mrs.", "Ms.", "Dr.", "Eng.", "Prof."]
 HONORIFICS_AR = ["الاستاذ", "الاستاذة", "المهندس", "المهندسة", "الدكتور", "الدكتورة", "د.", "م.", "ا.", "السيد", "السيدة",
                  "الموظف", "الموظفة", "الزميل", "الزميلة", "العميل", "العميلة", "المريض", "المريضة"]
+# Diplomatic and formal titles that introduce a name ("Counsellor Amadou Diallo").
+# A title alone is never a name: a capitalized name must follow it.
+DIPLOMATIC_TITLES_EN = ["His Excellency", "Her Excellency", "H.E.", "Ambassador", "Minister-Counsellor", "Minister Counsellor",
+                        "Counsellor", "Counselor", "Consul General", "Consul-General", "Vice-Consul", "Vice Consul", "Consul",
+                        "Attaché", "Attache", "First Secretary", "Second Secretary", "Third Secretary",
+                        "Chargé d'affaires", "Charge d'affaires", "Dr.", "Prof."]
+DIPLOMATIC_TITLES_FR = ["Son Excellence", "Monsieur", "Madame", "Mme", "M.", "l'Ambassadeur", "l'Ambassadrice", "le Conseiller",
+                        "la Conseillère", "le Consul"]
+DIPLOMATIC_TITLES_AR = ["سعادة", "السفير", "السفيرة", "المستشار", "المستشارة", "القنصل العام", "القنصل", "الملحق", "السكرتير الأول"]
+HONORIFICS_AR = HONORIFICS_AR + DIPLOMATIC_TITLES_AR
 NAME_CUES_EN = ["named", "called", "employee", "colleague", "customer", "client", "manager", "candidate", "patient", "applicant"]
 NAME_CUES_AR = ["اسمه", "اسمها", "يدعى", "تدعى", "زميلي", "زميلتي", "موظفنا", "موظفتنا"]
 
