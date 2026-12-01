@@ -1,0 +1,34 @@
+/* Safe AI use guide: a printable leave-behind. One A4 page per language. */
+:root { --ink: #0b1630; --muted: #4a5a78; --line: #d5deee; --accent: #1d5fc4;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-ar: "SF Arabic", "Geeza Pro", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #eef2f8; color: var(--ink); font: 16px/1.6 var(--font); }
+.bar { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 20px;
+  background: #fff; border-bottom: 1px solid var(--line); z-index: 2; }
+.langs { display: flex; gap: 6px; flex-wrap: wrap; }
+.bar button { font: 600 14px var(--font); color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+.bar button[lang="ar"] { font-family: var(--font-ar); }
+.bar button[aria-pressed="true"] { border-color: var(--accent); background: #e8f0fd; }
+.bar .print { background: var(--accent); color: #fff; border-color: var(--accent); }
+.page { width: 210mm; min-height: 297mm; margin: 24px auto; padding: 22mm 20mm; background: #fff; box-shadow: 0 6px 30px rgba(11, 22, 48, .12);
+  display: flex; flex-direction: column; }
+.page[hidden] { display: none; }
+.page[dir="rtl"] { font-family: var(--font-ar); line-height: 1.9; }
+h1 { font-size: 25px; line-height: 1.3; margin: 0 0 12mm; padding-bottom: 6mm; border-bottom: 3px solid var(--accent); letter-spacing: -.01em; }
+.page[dir="rtl"] h1 { letter-spacing: 0; line-height: 1.6; }
+ol { margin: 0; padding: 0; list-style: none; counter-reset: g; display: grid; gap: 6.5mm; }
+li { counter-increment: g; position: relative; padding-inline-start: 14mm; font-size: 17.5px; }
+li::before { content: counter(g); position: absolute; inset-inline-start: 0; top: 0; width: 9mm; height: 9mm; border-radius: 50%; display: grid; place-items: center;
+  background: #e8f0fd; color: var(--accent); font: 700 15px var(--font); }
+footer { margin-top: auto; padding-top: 6mm; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.draft { margin: 0 0 6mm; padding: 8px 12px; border-radius: 8px; background: #fff7e0; border: 1px solid #f0c64a; color: #6b4e00; font-size: 13.5px; }
+
+@page { size: A4; margin: 0; }
+@media print {
+  body { background: #fff; }
+  .no-print { display: none !important; }
+  .page { margin: 0; box-shadow: none; width: 210mm; height: 297mm; min-height: 0; overflow: hidden; }
+  .page:not([hidden]) ~ .page:not([hidden]) { break-before: page; page-break-before: always; }
+}
+@media screen and (max-width: 860px) { .page { width: auto; min-height: 0; margin: 12px; padding: 24px 20px; } }
