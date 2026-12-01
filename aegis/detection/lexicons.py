@@ -221,4 +221,12 @@ HEADER_TYPES: dict[str, str] = {
     "salary": "salary", "الراتب": "salary", "amount": "money_amount", "المبلغ": "money_amount", "price": "money_amount",
     "dob": "date_of_birth", "date_of_birth": "date_of_birth", "birth_date": "date_of_birth", "تاريخ الميلاد": "date_of_birth",
     "date": "date", "التاريخ": "date", "address": "address", "العنوان": "address", "join_year": "join_year",
+    # consular / administrative tables (EN / AR / FR)
+    "passport": "passport", "passport_no": "passport", "passport no": "passport", "passport number": "passport",
+    "passport_number": "passport", "رقم الجواز": "passport", "رقم جواز السفر": "passport", "الجواز": "passport",
+    "n° passeport": "passport", "no passeport": "passport", "numéro de passeport": "passport", "passeport": "passport",
+    "tel": "phone", "telephone": "phone", "téléphone": "phone", "phone_no": "phone", "mobile_number": "phone",
+    "رقم الهاتف": "phone", "courriel": "email", "email_address": "email", "e-mail address": "email",
+    "applicant": "person_name", "applicant_name": "person_name", "requester": "person_name", "nom": "person_name",
+    "nom complet": "person_name", "اسم المتقدم": "person_name", "مقدم الطلب": "person_name",
 }

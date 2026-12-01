@@ -79,3 +79,34 @@ def test_arabic_sentence_keeps_its_verb_after_minimization(aegis):
     d = aegis.evaluate("ترجم هذه المذكرة", "السيد موسى سو حضر الاجتماع في الرياض", dry_run=True)
     assert "حضر الاجتماع" in d.minimized_content
     assert "موسى" not in d.minimized_content
+
+
+# ------------------------------------------------------------------ 1.4 table columns typed by header
+def _table(header, n=20):
+    first = ["Amadou", "Fatou", "Moussa", "Awa", "Ibrahima"]
+    last = ["Diallo", "Ndiaye", "Sow", "Diop", "Ba"]
+    rows = [f"R{i:03d},{first[i % 5]} {last[(i * 2) % 5]},A0{1000000 + i * 7919:07d},05{50000000 + i * 1237:08d},Riyadh"
+            for i in range(n)]
+    return header + "\n" + "\n".join(rows) + "\n", rows
+
+
+@pytest.mark.parametrize("header", [
+    "request_id,applicant,passport_no,phone,city",
+    "request_id,applicant,passport number,tel,city",
+    "request_id,applicant_name,Passport_Number,téléphone,city",
+    "request_id,مقدم الطلب,رقم الجواز,الجوال,المدينة",
+    "request_id,nom,N° passeport,téléphone,city",
+])
+def test_passport_and_phone_columns_typed_by_header(aegis, header):
+    csv, rows = _table(header)
+    d = aegis.evaluate("Give me the number of requests by region.", csv, dry_run=True)
+    for r in rows:
+        _, applicant, passport, phone, _ = r.split(",")
+        assert passport not in d.minimized_content
+        assert phone not in d.minimized_content
+        assert applicant not in d.minimized_content
+
+
+def test_courriel_column_is_email():
+    found = {f.type for f in D.detect("nom,courriel\nAwa Diop,awa@example.org\n")}
+    assert "email" in found
