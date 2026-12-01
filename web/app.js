@@ -358,3 +358,6 @@ onLangChange(() => {
 if (LANG === "ar") document.title = "AEGIS | العرض الحي";
 
 init().catch((e) => document.body.prepend(el("p", { class: "err" }, t("app.fail", { e: e.message }))));
+
+// attached content from a local text file (read in the browser, nothing uploaded)
+wireFile($("in-file"), $("in-content"), $("in-file-status"));

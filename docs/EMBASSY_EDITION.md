@@ -14,7 +14,7 @@ uvicorn api.server:app --port 8000
 Open **http://127.0.0.1:8000/?audience=embassy**, then press **P** (or the *Present* button) for presentation mode.
 The choice is remembered in the browser. Return to the normal site with **http://127.0.0.1:8000/?audience=general**.
 The live demo has the same switch: `/app?audience=embassy` lists the embassy scenarios first, shows Arabic titles
-in Arabic and adds the safety banner above *Inspect a request*.
+in Arabic. *Inspect a request* has an **Add file** button for the attached content.
 
 Before the meeting:
 
@@ -43,7 +43,7 @@ Clicker remotes send PageUp / PageDown and work as is. Keys are ignored while ty
 | # | Section | Reveal steps |
 |---|---|---|
 | 01 | Hero (live minimized example) | |
-| 02 | Problem | 4 story steps |
+| 02 | How Easily Can Information Be Exposed? (internal meeting report, Shadow AI) | 4 story steps, then the closing statement |
 | 03 | Real-world evidence | 4 incidents, then the question |
 | 04 | AI Threats Are No Longer Theoretical (six verified incidents) | one incident per click |
 | 05 | When AI Becomes a Security Threat (OpenAI, 8 October 2026) | case 1, case 2, then the bridge to institutions |
@@ -72,7 +72,8 @@ presentation mode); presentation mode skips them.
   confidentiality warning; legend: removed / placeholder / generalized / kept), three policies, an email with a
   hidden instruction (BLOCK).
 * **Try it with us**: ten tested prompts (table below). *Load* fills an editable box; guests can change a name and
-  analyze again. The safety banner asks guests not to type real information.
+  analyze again. **Add file** loads a local text file (.txt, .csv, .md, .json, .eml, .html, up to 100,000
+  characters) into the attached text; it is read in the browser and nothing is uploaded. PDF and Word are not supported.
 * **What did the audit log keep?**: after any analysis, shows the stored audit entry next to the text that was
   sent, and checks live how many characters of that text appear in the entry (expected: 0).
 * **Session counter**: requests analyzed, blocked and minimized during this page load, and characters of text

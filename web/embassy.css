@@ -30,8 +30,6 @@ html[data-audience="embassy"] .nav-links a { padding: 8px 9px; font-size: 14px; 
 .lico.big { width: 56px; height: 56px; stroke: var(--cyan); }
 .emb-banner { display: inline-block; margin: 0 0 22px; padding: 7px 14px; border-radius: 999px; font-size: 14px; color: #fde68a;
   border: 1px solid rgba(251, 191, 36, .4); background: rgba(251, 191, 36, .06); }
-.safety-banner { margin: 0 0 14px; padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(251, 191, 36, .45); background: rgba(251, 191, 36, .08);
-  color: #fde68a; font-size: 15px; line-height: 1.6; }
 
 /* ------------------------------------------------------------ 03 evidence */
 .ev { display: grid; grid-template-columns: minmax(300px, .9fr) 1.3fr; gap: 24px; align-items: stretch; }
@@ -270,7 +268,6 @@ html.presenting .doc.small { font-size: 16px; }
 html.presenting .lab-legend, html.presenting .honesty, html.presenting .dpur, html.presenting .dinj { font-size: 16px; }
 html.presenting .dchip { font-size: 18px; }
 html.presenting .dgrid { grid-template-columns: 1fr minmax(240px, 340px); }
-html.presenting .safety-banner { font-size: 17px; }
 html.presenting .lib-card b { font-size: 15px; }
 /* value, path, final */
 html.presenting .val-tile b { font-size: 21px; } html.presenting .val-tile span { font-size: 18px; }
@@ -612,3 +609,40 @@ html.presenting .sv-need { font-size: 20px; } html.presenting .sv-aegis { font-s
   html.presenting .mx-k { flex-direction: row; align-items: baseline; gap: 8px; padding: 6px 10px; font-size: 12.5px; line-height: 1.4; }
   html.presenting .mx-k .badge { flex-shrink: 0; }
 }
+
+/* add a local text file as attached content */
+.file-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 6px 0 4px; }
+.file-btn { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 13.5px; font-weight: 600; padding: 6px 12px; border-radius: 9px;
+  border: 1px dashed rgba(120, 170, 255, .45); color: #cfeaff; background: rgba(90, 166, 255, .06); }
+.file-btn::before { content: "+"; font-weight: 800; }
+.file-btn:hover { border-style: solid; background: rgba(90, 166, 255, .12); }
+.file-btn:focus-within { outline: 2px solid #48d6ff; outline-offset: 2px; }
+.file-status { font-size: 13px; color: #8296b8; }
+.file-status.err { color: #ffb4b4; }
+.lib-content { display: flex; flex-direction: column; gap: 0; }
+.lib-content label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+.lib-content .file-row { margin-bottom: 0; }
+
+/* ------------------------------------------------------------ problem: "How easily can information be exposed?" */
+.crowd, .clouds { display: flex; flex-wrap: wrap; gap: 6px; opacity: 0; transform: translateY(6px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+.crowd svg, .clouds svg { width: 26px; height: 26px; fill: none; stroke: var(--blue-2); stroke-width: 3.5; padding: 4px; border-radius: 50%; background: rgba(90, 166, 255, .1);
+  border: 1px solid var(--line-2); box-sizing: content-box; }
+.clouds { justify-content: center; }
+.clouds svg { fill: rgba(143, 124, 255, .12); stroke: var(--violet); border-radius: 10px; }
+.scene[data-step="4"] .crowd, .scene[data-step="4"] .clouds { opacity: 1; transform: none; }
+.crowd svg:nth-child(2) { transition-delay: .05s; }
+.pb-close { margin: 40px 0 0; padding: 26px 30px; border-radius: var(--r); border: 1px solid rgba(72, 214, 255, .35);
+  background: linear-gradient(135deg, rgba(47, 116, 224, .18), rgba(143, 124, 255, .07)); }
+.pb-close p { margin: 0; }
+.pb-close-1 { font-size: clamp(19px, 1.7vw, 24px); line-height: 1.5; color: #fff; font-weight: 600; }
+.pb-close-2 { margin-top: 14px !important; font-size: clamp(22px, 2.2vw, 32px); font-weight: 800; color: var(--cyan); }
+.pb-close-3 { margin-top: 8px !important; font-size: 18px; color: var(--text-2); }
+/* presentation: clicks 1 to 4 tell the story; click 5 shows the closing statement */
+html.presenting #problem:not([data-sub="5"]) .pb-close { display: none; }
+html.presenting #problem[data-sub="5"] .story { display: none; }
+html.presenting #problem[data-sub="5"] .pb-close { margin-top: 2vh; padding: 4vh 3vw; }
+html.presenting #problem[data-sub="5"] .pb-close-1 { font-size: clamp(24px, 2.2vw, 36px); }
+html.presenting #problem[data-sub="5"] .pb-close-2 { font-size: clamp(30px, 3vw, 48px); margin-top: 3vh !important; }
+html.presenting #problem[data-sub="5"] .pb-close-3 { font-size: clamp(21px, 1.6vw, 28px); margin-top: 1.4vh !important; }
+@media (prefers-reduced-motion: reduce) { .crowd, .clouds { transition: none; } }
+@media (max-height: 820px) { html.presenting #problem .sec-head .lead { display: none; } }

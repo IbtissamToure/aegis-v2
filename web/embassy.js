@@ -350,9 +350,10 @@
       else r = await analyze(mode, prompt, content);
       out.replaceChildren(!r ? offlineBox() : mode === "sim" ? simView(r) : mode === "session" ? sessionView(r) : decisionView(r, prompt, content, { compact: true }));
     };
-    $("lab-panel").replaceChildren(el("p", { class: "safety-banner" }, t("emb.safety")),
+    $("lab-panel").replaceChildren(
       el("ul", { class: "lib-grid" }, ...cards),
-      el("div", { class: "lib-edit" }, el("label", {}, el("span", {}, t("emb.lab.prompt")), promptBox), el("label", {}, el("span", {}, t("emb.lab.content")), contentBox),
+      el("div", { class: "lib-edit" }, el("label", {}, el("span", {}, t("emb.lab.prompt")), promptBox),
+        el("div", { class: "lib-content" }, el("label", {}, el("span", {}, t("emb.lab.content")), contentBox), fileControl(contentBox)),
         el("button", { type: "button", class: "btn btn-primary btn-sm", onclick: run }, t("emb.lab.analyze"))), out);
     if (LIB_SEL) load(LIB.find((c) => c.id === LIB_SEL));
   }
@@ -549,12 +550,12 @@
   const ORDER = ["hero", "problem", "evidence", "intel", "threats", "connect", "institutions", "meet", "how", "matrix", "protect", "workflow", "exposure",
     "lab", "value", "path", "sovereignty", "governance", "conclusion", "final"];
   // [first, last] reveal step per section
-  const STEPS = { problem: [1, 4], evidence: [0, 5], intel: [1, 6], threats: [1, 3], meet: [0, 3], how: [1, 5], matrix: [0, 6], protect: [0, 5],
+  const STEPS = { problem: [1, 5], evidence: [0, 5], intel: [1, 6], threats: [1, 3], meet: [0, 3], how: [1, 5], matrix: [0, 6], protect: [0, 5],
     workflow: [1, 3], exposure: [1, 6], lab: [1, 5] };
   let PRES = false, IDX = 0, SUB = 0, HINTS = false, QUIET_UNTIL = 0;
   const secEl = (i) => document.getElementById(ORDER[i]);
   function applyStep(id, sub) {
-    if (id === "problem") document.querySelector(`.story-step[data-step="${sub}"] button`)?.click();
+    if (id === "problem") document.querySelector(`.story-step[data-step="${Math.min(sub, 4)}"] button`)?.click();  // 5 = closing statement
     if (id === "evidence") { EV_SHOWN = Math.min(sub, 4); EV_SEL = Math.max(1, EV_SHOWN); EV_ASK = sub >= 5; renderEvidence(); }
     document.getElementById(id).dataset.sub = String(sub);
     document.querySelectorAll(`#${id} .pstep`).forEach((n) => {
