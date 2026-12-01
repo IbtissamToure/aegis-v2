@@ -110,5 +110,24 @@ def test_threat_section_keeps_openai_attribution_and_scope():
     assert "does not monitor every employee" in get(en, "emb.pr.scope") and "no tool blocks all data leakage" in get(en, "emb.pr.scope")
     js = (WEB / "embassy.js").read_text(encoding="utf-8")
     assert 'const PR_STATUS = ["impl", "planned", "impl", "impl", "impl"];' in js  # shadow AI discovery is not built
-    assert "planned, not built" in get(en, "emb.pr.d2")
+    assert "is not built" in get(en, "emb.pr.d2") and "is planned" in get(en, "emb.pr.d2")
     assert "https://openai.com/index/disrupting-ai-enabled-false-front-operations/" in js
+
+
+def test_incident_briefing_scope_is_honest():
+    """Six-incident briefing: no capability claims beyond the code; every incident has a primary source."""
+    en, ar = _blocks()
+    get = lambda block, k: re.search(rf'"{re.escape(k)}": "([^"]*)"', block).group(1)
+    assert "not an antivirus" in get(en, "emb.in6.c2.aegis")
+    assert "does not identify or stop disinformation" in get(en, "emb.in6.c3.aegis")
+    assert "Deepfake detection is not an Aegis feature" in get(en, "emb.in6.c4.aegis")
+    assert "does not manage cloud storage permissions" in get(en, "emb.in6.c5.aegis")
+    assert "does not catch every variation" in get(en, "emb.in6.c6.aegis")
+    assert get(en, "emb.mx.r4.c") == "No direct capability"
+    js = (WEB / "embassy.js").read_text(encoding="utf-8")
+    assert 'const MX_COV = ["direct", "outside", "outside", "outside", "outside", "partial"];' in js
+    block = js[js.index("const I6_SRC"):js.index("const I6_ICON")]
+    for i in range(1, 7):
+        assert re.search(rf"\n    {i}: \[\[\"[^\"]+\", \"https://", block), i
+    # the conclusion uses a middle dot, never an em dash
+    assert get(en, "emb.cc.brand") == "Aegis · Your AI. Your Data. Your Control."

@@ -23,7 +23,7 @@
       </a>
       <nav class="nav-links" id="nav-links" aria-label="Sections">
         <a href="#problem" data-i18n="nav.problem">Problem</a>
-        <a href="#evidence" class="emb-only" data-i18n="emb.nav.evidence">Evidence</a>
+        <a href="#intel" class="emb-only" data-i18n="emb.nav.intel">Incidents</a>
         <a href="#threats" class="emb-only" data-i18n="emb.nav.threats">Threats</a>
         <a href="#how" data-i18n="nav.how">How it works</a>
         <a href="#lab" class="emb-only" data-i18n="emb.nav.lab">Demonstration</a>
@@ -160,6 +160,21 @@
       </div>
     </section>
 
+    <!-- ============================ EMBASSY · AI THREATS ARE NO LONGER THEORETICAL (six verified incidents) -->
+    <section class="sec emb-only" id="intel" data-present="embassy" aria-labelledby="i6-title">
+      <div class="wrap">
+        <header class="sec-head i6-head">
+          <p class="eyebrow"><span class="dot"></span><span data-i18n="emb.in6.eyebrow">AI threat intelligence briefing</span></p>
+          <h2 id="i6-title" data-i18n="emb.in6.title"></h2>
+          <p class="lead" data-i18n="emb.in6.sub"></p>
+        </header>
+        <div class="i6">
+          <ol class="i6-time" id="i6-time"></ol>
+          <article class="i6-detail glass" id="i6-detail" aria-live="polite"></article>
+        </div>
+      </div>
+    </section>
+
     <!-- ============================ EMBASSY · THREAT INTELLIGENCE (OpenAI report, 8 October 2026) -->
     <section class="sec sec-alt emb-only" id="threats" data-present="embassy" aria-labelledby="th-title">
       <div class="wrap">
@@ -206,6 +221,27 @@
           <ul class="th-risks">
             <li data-i18n="emb.th.r1"></li><li data-i18n="emb.th.r2"></li><li data-i18n="emb.th.r3"></li><li data-i18n="emb.th.r4"></li><li data-i18n="emb.th.r5"></li>
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ EMBASSY · THE CONNECTION (layers of risk, where Aegis fits) -->
+    <section class="sec emb-only" id="connect" data-present="embassy" aria-labelledby="cn-title">
+      <div class="wrap">
+        <header class="sec-head cn-head">
+          <p class="eyebrow"><span class="dot"></span><span data-i18n="emb.cn.eyebrow">The connection</span></p>
+          <h2 id="cn-title" data-i18n="emb.cn.title"></h2>
+        </header>
+        <div class="cn">
+          <div>
+            <p class="cn-lead" data-i18n="emb.cn.lead"></p>
+            <ol class="cn-layers" id="cn-layers"></ol>
+          </div>
+          <aside class="cn-fit glass">
+            <img src="/static/brand/aegis-shield.png" alt="" width="56" height="67">
+            <h3 data-i18n="emb.cn.fit"></h3>
+            <p data-i18n="emb.cn.fit.d"></p>
+          </aside>
         </div>
       </div>
     </section>
@@ -284,6 +320,18 @@
       </div>
     </section>
 
+    <!-- ============================ EMBASSY · THREAT-TO-PROTECTION MATRIX (six incident categories) -->
+    <section class="sec sec-alt emb-only" id="matrix" data-present="embassy" aria-labelledby="mx-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="eyebrow"><span class="dot"></span><span data-i18n="emb.mx.eyebrow">Threat to protection</span></p>
+          <h2 id="mx-title" data-i18n="emb.mx.title"></h2>
+        </header>
+        <div class="mx" id="mx" role="table"></div>
+        <div class="mx-key" id="mx-key"></div>
+      </div>
+    </section>
+
     <!-- ============================ EMBASSY · HOW AEGIS PROTECTS (threat to protection, honest status) -->
     <section class="sec emb-only" id="protect" data-present="embassy" aria-labelledby="pr-title">
       <div class="wrap">
@@ -293,6 +341,21 @@
         </header>
         <div class="pr-table" id="pr-table" role="table"></div>
         <p class="pr-scope" data-i18n="emb.pr.scope"></p>
+      </div>
+    </section>
+
+    <!-- ============================ EMBASSY · INTERACTIVE SECURITY WORKFLOW (live engine) -->
+    <section class="sec emb-only" id="workflow" data-present="embassy" aria-labelledby="wf-title">
+      <div class="wrap">
+        <header class="lab-head">
+          <div>
+            <p class="eyebrow"><span class="dot"></span><span data-i18n="emb.wf.eyebrow">Interactive security workflow</span></p>
+            <h2 id="wf-title" data-i18n="emb.wf.title"></h2>
+          </div>
+          <p class="lab-sim" data-i18n="emb.wf.label"></p>
+        </header>
+        <div class="wf-tabs" id="wf-tabs" role="tablist"></div>
+        <ol class="wf" id="wf" aria-live="polite"></ol>
       </div>
     </section>
 
@@ -374,6 +437,18 @@
       </div>
     </section>
 
+    <!-- ============================ EMBASSY · STRATEGIC IMPORTANCE (institutional control) -->
+    <section class="sec emb-only" id="sovereignty" data-present="embassy" aria-labelledby="sv-title">
+      <div class="wrap sv">
+        <p class="eyebrow"><span class="dot"></span><span data-i18n="emb.sv.eyebrow">Strategic importance</span></p>
+        <h2 id="sv-title" data-i18n="emb.sv.title"></h2>
+        <p class="lead sv-lead" data-i18n="emb.sv.lead"></p>
+        <ul class="sv-needs" id="sv-needs"></ul>
+        <blockquote class="sv-quote" data-i18n="emb.sv.quote"></blockquote>
+        <p class="sv-aegis" data-i18n="emb.sv.aegis"></p>
+      </div>
+    </section>
+
     <!-- ============================ EMBASSY · GOVERNMENT INSTITUTIONS + CLOSING STATEMENT -->
     <section class="sec sec-alt emb-only" id="governance" data-present="embassy" aria-labelledby="gv-title">
       <div class="wrap gv">
@@ -386,6 +461,15 @@
           <p class="gv-close-msg" data-i18n="emb.gv.close"></p>
           <p class="gv-close-d" data-i18n="emb.gv.close.d"></p>
         </div>
+      </div>
+    </section>
+
+    <!-- ============================ EMBASSY · EXECUTIVE CONCLUSION -->
+    <section class="sec emb-only" id="conclusion" data-present="embassy" aria-labelledby="cc-title">
+      <div class="wrap cc">
+        <img class="cc-shield" src="/static/brand/aegis-shield.png" alt="" width="96" height="116">
+        <h2 id="cc-title" class="cc-q" data-i18n="emb.cc.q"></h2>
+        <p class="cc-brand" data-i18n="emb.cc.brand"></p>
       </div>
     </section>
 

@@ -140,6 +140,7 @@
       DOC.csv = by["emb-consular-stats"].steps[0].content; DOC.email = by["emb-email"].steps[0].content;
       DOC.memo = by["emb-arabic"].steps[0].content; DOC.session = by.cumulative.steps.map((s) => s.prompt);
       DOC.project = by["emb-exposure"].steps[0].content;
+      DOC.wf = by["emb-workflow"].steps.map((st) => ({ prompt: st.prompt, content: st.content || null }));
     } catch (_) { /* offline: documents come from the recording */ }
     try { RECORDED = await (await fetch("/static/embassy/recorded.json")).json(); } catch (_) { RECORDED = null; }
     for (const [k, v] of Object.entries(RECORDED?.docs || {})) if (!DOC[k]) DOC[k] = v;
@@ -193,6 +194,7 @@
   const ACT_ICON = { ALLOW: "✓", WARN: "!", GENERALIZE: "≈", BLOCK: "✕" };
   const chip = (a) => el("span", { class: `dchip ${a}` }, el("i", { "aria-hidden": "true" }, ACT_ICON[a] || ""), t(`emb.act.${a}`));
   const typeLabel = (ty) => t(`emb.type.${ty}`);
+  const score2 = (x) => nf(Math.floor(x * 100) / 100, 2);  // truncate: 0.995 shows as 0.99, never rounds up to 1
   const ruleText = (fr) => { const k = `emb.rule.${fr.rule_id}`; return t(k) !== k ? t(k) : fr.description; };
   const purposeLabel = (d) => t(`emb.pur.${d.purpose.purpose}`);
   function cls(level) {
@@ -255,7 +257,7 @@
   function decisionView(r, prompt, content, opts = {}) {
     const d = r.result, chg = levelsFor(d);
     const head = el("div", { class: "dhead" }, chip(d.action), el("span", { class: "dpur" }, t("emb.lab.purpose", { p: purposeLabel(d) })),
-      d.injection && d.injection.detected ? el("span", { class: "dinj" }, t("emb.lab.inj", { s: nf(d.injection.score, 2) })) : null);
+      d.injection && d.injection.detected ? el("span", { class: "dinj" }, t("emb.lab.inj", { s: score2(d.injection.score) })) : null);
     const seg = content ? "content" : "prompt", src = content || prompt, outText = content ? d.minimized_content : d.minimized_prompt;
     const rules = el("ul", { class: "drules" }, ...d.fired_rules.map((fr) => el("li", {}, el("code", {}, fr.rule_id), " ", ruleText(fr))));
     const side = el("div", { class: "dside" },
@@ -378,6 +380,104 @@
     catch (_) { pill.className = "status-pill down"; label.textContent = t("status.down"); }
   }
 
+  // ================================================================ six verified incidents (sources checked 1 December 2026)
+  const extLink = (label, url) => el("a", { href: url, target: "_blank", rel: "noopener noreferrer",
+    onclick: (e) => { if (!(e.ctrlKey || e.metaKey)) e.preventDefault(); } }, label);  // offline briefing: open only on purpose
+  const I6_SRC = {
+    1: [["Bloomberg, 2 May 2023", "https://www.bloomberg.com/news/articles/2023-05-02/samsung-bans-chatgpt-and-other-generative-ai-use-by-staff-after-leak"]],
+    2: [["OpenAI, October 2024", "https://openai.com/index/disrupting-malicious-uses-of-ai-storm-0817/"]],
+    3: [["OpenAI, October 2024", "https://openai.com/index/disrupting-malicious-uses-of-ai-storm-2035-2024/"],
+        ["OpenAI, June 2025", "https://openai.com/index/disrupting-malicious-uses-of-ai-storm-2035-2025/"]],
+    4: [["Hong Kong Government, LegCo reply, 26 June 2024", "https://www.info.gov.hk/gia/general/202406/26/P2024062600192.htm"],
+        ["South China Morning Post, 17 May 2024 (Arup confirmation)", "https://scmp.com/news/hong-kong/law-and-crime/article/3263151/uk-multinational-arup-confirmed-victim-hk200-million-deepfake-scam-used-digital-version-cfo-dupe"]],
+    5: [["Wiz Research, 18 September 2023", "https://www.wiz.io/blog/38-terabytes-of-private-data-accidentally-exposed-by-microsoft-ai-researchers"]],
+    6: [["OWASP GenAI Security Project, LLM01:2025 Prompt Injection", "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"]],
+  };
+  const I6_ICON = { 1: "draft", 2: "code", 3: "people", 4: "eye", 5: "sheet", 6: "key" };
+  let I6_SEL = 1;
+  function renderIntel() {
+    $("i6-time").replaceChildren(...[1, 2, 3, 4, 5, 6].map((i) => el("li", { class: `i6-node${i === I6_SEL ? " sel" : ""}` },
+      el("button", { type: "button", "aria-pressed": String(i === I6_SEL), onclick: () => { I6_SEL = i; renderIntel(); } },
+        el("span", { class: "i6-n" }, String(i).padStart(2, "0")), svgE(ICONS[I6_ICON[i]]),
+        el("span", { class: "i6-cat" }, t(`emb.in6.c${i}.cat`)), el("span", { class: "i6-when" }, `${t(`emb.in6.c${i}.who`)} · ${t(`emb.in6.c${i}.when`)}`)))));
+    const i = I6_SEL, row = (k) => [el("dt", {}, t(`emb.in6.${k}`)), el("dd", {}, t(`emb.in6.c${i}.${k}`))];
+    let measured = null;
+    if (i === 6) {
+      const m = (label) => findM(6, label);
+      const a = m("Team-authored Arabic/English set, attacks detected"), b = m("In-the-wild jailbreaks, held-out (Dec-2023 release), attacks detected"),
+        c = m("BIPIA indirect injection in emails (test), attacks detected");
+      if (a && b && c) measured = el("p", { class: "i6-measured" }, t("emb.in6.measured", { a: pct(a), b: pct(b), c: pct(c) }));
+    }
+    $("i6-detail").replaceChildren(
+      el("p", { class: "i6-kicker" }, el("span", { class: "i6-n" }, String(i).padStart(2, "0")), t(`emb.in6.c${i}.cat`)),
+      el("h3", {}, `${t(`emb.in6.c${i}.who`)} · ${t(`emb.in6.c${i}.when`)}`),
+      el("dl", { class: "i6-facts" }, ...row("what"), ...row("impact"), ...row("why"),
+        el("dt", { class: "i6-aegis-t" }, t("emb.in6.aegis")), el("dd", { class: "i6-aegis" }, t(`emb.in6.c${i}.aegis`), measured)),
+      el("p", { class: "i6-src" }, `${t("emb.in6.src")}: `, el("span", { dir: "ltr" }, ...I6_SRC[i].map(([l, u], k) => [k ? "; " : "", extLink(l, u)]).flat())));
+  }
+
+  // ================================================================ the connection: layers of risk
+  const COV = { direct: "b-impl", partial: "b-partial", outside: "b-planned" };
+  const covBadge = (c) => el("span", { class: `badge ${COV[c]}` }, t(`emb.cov.${c}`));
+  const CN_COV = ["outside", "direct", "partial", "partial", "direct", "outside"];
+  function renderConnect() {
+    $("cn-layers").replaceChildren(...CN_COV.map((c, k) => el("li", { class: `cn-layer cov-${c}` },
+      el("span", { class: "cn-n" }, String(k + 1)), el("b", {}, t(`emb.cn.l${k + 1}`)), covBadge(c))));
+  }
+
+  // ================================================================ threat-to-protection matrix (six incident categories)
+  const MX_COV = ["direct", "outside", "outside", "outside", "outside", "partial"];
+  function renderMatrix() {
+    const H = ["threat", "vuln", "cap", "out", "lim", "cov"];
+    $("mx").replaceChildren(el("div", { class: "mx-row mx-head", role: "row" }, ...H.map((h) => el("span", { role: "columnheader" }, t(`emb.mx.h.${h}`)))),
+      ...MX_COV.map((c, k) => el("div", { class: `mx-row pstep${PRES ? "" : " on"}`, "data-pstep": String(k + 1), role: "row" },
+        el("b", { role: "cell" }, t(`emb.in6.c${k + 1}.cat`)), ...["v", "c", "o", "l"].map((f) => el("span", { role: "cell", class: `mx-${f}` }, t(`emb.mx.r${k + 1}.${f}`))),
+        el("span", { role: "cell" }, covBadge(c)))));
+    $("mx-key").replaceChildren(...[["impl", "b-impl"], ["demo", "b-live"], ["plan", "b-planned"]].map(([k, b]) =>
+      el("div", { class: "mx-k" }, el("span", { class: `badge ${b}` }, t(`emb.mx.k.${k}`)), el("span", {}, t(`emb.mx.k.${k}.d`)))));
+    if (PRES && ORDER[IDX] === "matrix") applyStep("matrix", SUB);
+  }
+
+  // ================================================================ interactive security workflow (live engine)
+  let WF_SEL = 1, WF_TOKEN = 0;
+  const WF_R = {};
+  function renderWfTabs() {
+    $("wf-tabs").replaceChildren(...[1, 2, 3].map((n) => el("button", { type: "button", role: "tab", class: `wf-tab${n === WF_SEL ? " active" : ""}`,
+      "aria-selected": String(n === WF_SEL), onclick: () => wfSelect(n) }, t(`emb.wf.e${n}`))));
+  }
+  async function wfSelect(n) {
+    WF_SEL = n; renderWfTabs();
+    const ex = (DOC.wf || [])[n - 1], token = ++WF_TOKEN;
+    const node = (k, state, ...body) => el("li", { class: `wf-node ${state}` }, el("span", { class: "wf-k" }, String(k)), el("b", {}, t(`emb.wf.n${k}`)), el("div", { class: "wf-b" }, ...body));
+    if (!ex) { $("wf").replaceChildren(offlineBox()); return; }
+    const promptView = [el("p", { class: "wf-text", dir: dirOf(ex.prompt) }, ex.prompt), ex.content ? el("p", { class: "wf-att", dir: dirOf(ex.content) }, ex.content) : null];
+    if (!WF_R[n]) {
+      $("wf").replaceChildren(node(1, "on", el("p", {}, t("emb.wf.staff"))), node(2, "on", ...promptView), node(3, "wait", el("p", { class: "lwait" }, t("emb.lab.analyzing"))));
+      WF_R[n] = await analyze("eval", ex.prompt, ex.content);
+      if (token !== WF_TOKEN) return;
+    }
+    const r = WF_R[n];
+    if (!r) { $("wf").replaceChildren(node(1, "on", el("p", {}, t("emb.wf.staff"))), node(2, "on", ...promptView), offlineBox()); return; }
+    const d = r.result, sum = findingSummary(d), blocked = d.action === "BLOCK" || !d.minimized_prompt;
+    const sent = [d.minimized_prompt, d.minimized_content].filter(Boolean).join("\n\n");
+    $("wf").replaceChildren(
+      ...[recLabel(r)].filter(Boolean),
+      node(1, "on", el("p", {}, t("emb.wf.staff"))),
+      node(2, "on", ...promptView),
+      node(3, sum.length || d.injection.detected ? "warn" : "ok", sum.length ? el("ul", { class: "dfound chips" }, ...sum) : el("p", {}, t("emb.wf.none")),
+        d.injection.score >= 0.3 ? el("p", { class: "dinj" }, t("emb.wf.inj", { s: score2(d.injection.score) })) : null),
+      node(4, d.severity === "low" ? "ok" : "warn", el("p", {}, t("emb.wf.sev", { s: t(`emb.sev.${d.severity}`) })),
+        d.fired_rules.length ? el("ul", { class: "wf-rules" }, ...d.fired_rules.map((fr) => el("li", {}, ruleText(fr)))) : null),
+      node(5, d.action === "BLOCK" ? "bad" : d.action === "ALLOW" ? "ok" : "warn", chip(d.action)),
+      node(6, blocked ? "bad" : "ok", blocked ? el("p", { class: "dblocked" }, t("emb.wf.nothing"))
+        : [el("p", {}, t("emb.wf.sent")), el("p", { class: "wf-text", dir: dirOf(sent) }, ...markReplacements(sent, d.changes.map((c) => c.replacement)))]));
+  }
+
+  // ================================================================ strategic importance
+  function renderSovereignty() {
+    $("sv-needs").replaceChildren(...["shield", "eye", "rules", "check", "people", "bulb"].map((ic, k) => el("li", { class: "sv-need glass" }, svgE(ICONS[ic]), el("span", {}, t(`emb.sv.n${k + 1}`)))));
+  }
+
   // ================================================================ threat intelligence (OpenAI, 8 October 2026)
   const OPENAI_REPORT = "https://openai.com/index/disrupting-ai-enabled-false-front-operations/";
   function renderThreats() {
@@ -446,9 +546,11 @@
   }
 
   // ================================================================ presentation mode
-  const ORDER = ["hero", "problem", "evidence", "threats", "institutions", "meet", "how", "protect", "exposure", "lab", "value", "path", "governance", "final"];
+  const ORDER = ["hero", "problem", "evidence", "intel", "threats", "connect", "institutions", "meet", "how", "matrix", "protect", "workflow", "exposure",
+    "lab", "value", "path", "sovereignty", "governance", "conclusion", "final"];
   // [first, last] reveal step per section
-  const STEPS = { problem: [1, 4], evidence: [0, 5], threats: [1, 3], meet: [0, 3], how: [1, 5], protect: [0, 5], exposure: [1, 6], lab: [1, 5] };
+  const STEPS = { problem: [1, 4], evidence: [0, 5], intel: [1, 6], threats: [1, 3], meet: [0, 3], how: [1, 5], matrix: [0, 6], protect: [0, 5],
+    workflow: [1, 3], exposure: [1, 6], lab: [1, 5] };
   let PRES = false, IDX = 0, SUB = 0, HINTS = false, QUIET_UNTIL = 0;
   const secEl = (i) => document.getElementById(ORDER[i]);
   function applyStep(id, sub) {
@@ -459,6 +561,8 @@
       n.classList.toggle("on", Number(n.dataset.pstep) <= sub); n.classList.toggle("cur", Number(n.dataset.pstep) === sub);
     });
     if (id === "exposure" && EX_STAGE !== sub) exStage(sub);
+    if (id === "intel" && I6_SEL !== sub) { I6_SEL = sub; renderIntel(); }
+    if (id === "workflow" && WF_SEL !== sub) wfSelect(sub);
     if (id === "how") { $("pipe").setAttribute("data-touched", ""); setStage(sub, true); }
     if (id === "lab" && (LAB_MODE !== "guided" || LAB_STEP !== sub)) labStep(sub);
   }
@@ -518,17 +622,19 @@
   // ================================================================ boot
   function renderAll() {
     renderEvidence(); renderTiles(); renderValue(); renderCounter(); renderThreats(); renderProtect(); renderGov(); exStage(EX_STAGE);
+    renderIntel(); renderConnect(); renderMatrix(); renderSovereignty(); wfSelect(WF_SEL);
     if (LAB_MODE === "guided") labStep(LAB_STEP); else if (LAB_MODE === "try") renderLibrary(); else renderAudit();
     if (PRES) show(IDX, SUB, false);
   }
   onLangChange(() => { renderAll(); labStatus(); });
   (async function bootEmbassy() {
     renderEvidence(); renderTiles(); renderCounter(); renderLabNav(); renderThreats(); renderProtect(); renderGov(); renderExStages();
+    renderIntel(); renderConnect(); renderMatrix(); renderSovereignty(); renderWfTabs();
     document.querySelectorAll(".pstep").forEach((n) => n.classList.add("on"));
     labStatus();
     await loadDocs();
-    labStep(1); exStage(1);
+    labStep(1); exStage(1); wfSelect(1);
     try { EVAL_E = await api("/api/v1/eval/latest"); } catch (_) { EVAL_E = null; }
-    renderValue();
+    renderValue(); renderIntel();  // the injection measurements come from the evaluation report
   })();
 })();
