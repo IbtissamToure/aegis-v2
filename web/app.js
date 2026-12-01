@@ -352,9 +352,9 @@ onLangChange(() => {
   if (!CONFIG) return;
   modelStatus();
   $("pop-name").textContent = t("app.ex.pop", { name: CONFIG.population.name, n: CONFIG.population.size.toLocaleString(numLocale()) });
-  document.title = LANG === "ar" ? "درع | العرض الحي" : "AEGIS | Live demo";
+  document.title = LANG === "ar" ? "AEGIS | العرض الحي" : "AEGIS | Live demo";
   show(CURRENT, false);
 });
-if (LANG === "ar") document.title = "درع | العرض الحي";
+if (LANG === "ar") document.title = "AEGIS | العرض الحي";
 
 init().catch((e) => document.body.prepend(el("p", { class: "err" }, t("app.fail", { e: e.message }))));
