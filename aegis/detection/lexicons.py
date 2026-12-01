@@ -147,6 +147,26 @@ FIRST_NAMES_EN = [
     "Mary", "Jennifer", "Linda", "Elizabeth", "Susan", "Jessica", "Emily", "Emma", "Olivia", "Anna", "Maria",
     "Priya", "Rahul", "Amit", "Ravi", "Arjun", "Imran", "Bilal", "Usman", "Jose", "Juan", "Carlos",
 ]
+# Common Senegalese / West African given names and surnames (Wolof, Pulaar, Serer and Mandinka origins),
+# in their usual French romanization. Given names act like FIRST_NAMES_EN. Surnames only add evidence:
+# a capitalized word followed by one of these surnames is read as a name. Short or ambiguous surnames
+# (Ba, Sy, Ka, Fall, Sow, Sall, Seck, Kane) are matched ONLY after a known given name or a title, never alone.
+# Evaluation note: none of these names occur in the evaluation datasets; out-of-lexicon West African names
+# are tested in tests/test_embassy_detection.py to keep measuring generalization.
+WEST_AFRICAN_GIVEN_NAMES = [
+    "Amadou", "Mamadou", "Ibrahima", "Moussa", "Ousmane", "Cheikh", "Abdoulaye", "Modou", "Moustapha", "Babacar",
+    "Aliou", "Alioune", "Malick", "Lamine", "Pape", "Serigne", "Souleymane", "Boubacar", "Daouda", "Assane",
+    "Aminata", "Fatou", "Fatoumata", "Mariama", "Awa", "Khady", "Ndeye", "Aissatou", "Aïssatou", "Coumba",
+    "Adama", "Astou", "Bineta", "Dieynaba", "Maimouna", "Rokhaya", "Sokhna", "Yacine", "Oumou", "Seynabou",
+]
+WEST_AFRICAN_SURNAMES = [
+    "Diallo", "Diop", "Ndiaye", "Fall", "Sow", "Ba", "Sy", "Sarr", "Gueye", "Faye", "Seck", "Mbaye", "Ndao",
+    "Cisse", "Cissé", "Kane", "Thiam", "Niang", "Diouf", "Sall", "Ka", "Dieng", "Mbengue", "Sene", "Sène",
+    "Toure", "Touré", "Camara", "Wade", "Diagne", "Ndour", "Ndoye", "Coulibaly", "Traore", "Traoré", "Konate",
+]
+WEST_AFRICAN_SURNAMES_AMBIGUOUS = {"Ba", "Sy", "Ka", "Fall", "Sow", "Sall", "Seck", "Kane", "Wade"}
+FIRST_NAMES_EN = FIRST_NAMES_EN + WEST_AFRICAN_GIVEN_NAMES
+
 FIRST_NAMES_AR = [
     "محمد", "احمد", "عبدالله", "عبدالرحمن", "عبدالعزيز", "خالد", "فهد", "فيصل", "سلطان", "سعود", "تركي", "ناصر",
     "عمر", "علي", "حسن", "حسين", "ابراهيم", "يوسف", "صالح", "سلمان", "ماجد", "بندر", "نواف", "مشعل", "راكان",

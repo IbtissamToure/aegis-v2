@@ -20,7 +20,7 @@ def names(text):
     ("Consul General Moussa Sow signed the register.", "Moussa Sow"),
     ("Chargé d'affaires Awa Diop arrived on Monday.", "Awa Diop"),
     ("First Secretary Cheikh Fall presented the agenda.", "Cheikh Fall"),
-    ("Minister-Counsellor Babacar Tine will chair.", "Babacar Tine"),  # neither name in any lexicon
+    ("Minister-Counsellor Saliou Tine will chair.", "Saliou Tine"),  # neither name in any lexicon
     ("Mme Aminata Sarr est arrivée.", "Aminata Sarr"),
     ("le Conseiller Ousmane Seck a confirmé.", "Ousmane Seck"),
     ("سعادة السفير موسى سو في الرياض", "موسى سو"),
@@ -35,3 +35,29 @@ def test_title_followed_by_name(text, expected):
                                   "Please ask the Consul.", "السفير"])
 def test_title_alone_is_not_a_name(text):
     assert names(text) == []
+
+
+# ------------------------------------------------------------------ 1.2 West African names
+@pytest.mark.parametrize("text,expected", [
+    ("Ibrahima Ba called this morning.", "Ibrahima Ba"),
+    ("Please send it to Awa Sy before noon.", "Awa Sy"),
+    ("Ndeye Fatou Diop will attend.", "Ndeye Fatou Diop"),
+    ("Khady Mbaye confirmed.", "Khady Mbaye"),
+    # out-of-lexicon given names: only the surname is known, so this measures generalization
+    ("Fama Diouf confirmed the appointment.", "Fama Diouf"),
+    ("The file of Saliou Ndiaye is complete.", "Saliou Ndiaye"),
+])
+def test_west_african_names(text, expected):
+    assert expected in names(text)
+
+
+@pytest.mark.parametrize("text", ["We will meet in the Fall.", "Next Fall the office moves.", "Read the Ba manual.",
+                                  "The Sy column is empty."])
+def test_short_surnames_alone_are_not_names(text):
+    assert names(text) == []
+
+
+def test_csv_row_with_two_letter_surname_is_replaced(aegis):
+    csv = "applicant,city\nIbrahima Ba,Riyadh\nFatou Ndiaye,Jeddah\n"
+    d = aegis.evaluate("Count these requests by region.", csv, dry_run=True)
+    assert "Ibrahima Ba" not in d.minimized_content and "Fatou Ndiaye" not in d.minimized_content

@@ -466,6 +466,9 @@ def _names(t: str, out: list[Candidate]) -> None:
 
 _STRUCT_EN = re.compile(r"(?<![A-Za-z'])([A-Z][a-z]{2,})\s+((?:Al|El)-?[A-Z]?[a-z]{2,}|bin\s+[A-Z][a-z]{2,}|[A-Z][a-z]{2,}(?:-[A-Z][a-z]+)?)(?![A-Za-z])")
 _PRE_PERSON_EN = re.compile(r"(?:\b(?:to|for|from|with|by|named|called|dear|ask|tell|remind|cc|about|and|colleague|employee|customer)\s+)$", re.I)
+_WA_SURNAME_RE = re.compile(r"(?<![A-Za-zÀ-ÿ'])(" + _CAP_ACC + r")\s+(" + "|".join(
+    re.escape(s) for s in sorted(set(L.WEST_AFRICAN_SURNAMES) - L.WEST_AFRICAN_SURNAMES_AMBIGUOUS, key=len, reverse=True))
+    + r")(?![A-Za-zÀ-ÿ])")
 _NISBA_AR = re.compile(r"(?<![\u0621-\u064a])([\u0621-\u064a]{3,8})\s+(ال[\u0621-\u064a]{2,}ي)(?![\u0621-\u064a])")
 _AR_ADJ = set(_norm(w) for w in ["المالي", "الحالي", "التالي", "الثاني", "الماضي", "الداخلي", "الخارجي", "الرسمي", "الوطني", "الفعلي", "الشهري",
                                  "السنوي", "الدراسي", "الفني", "الاداري", "الاساسي", "العربي", "الالكتروني", "الحكومي", "الصحي", "الطبي", "الذكي",
@@ -489,6 +492,11 @@ def _structural_names(t: str, out: list[Candidate]) -> None:
             conf = 0.75 if al else (0.72 if poss else 0.66)
             out.append(Candidate("person_name", m.start(), m.end(), conf, "structure:name_en", "Two-part name pattern in a person context",
                                  re.sub(r"\s+", " ", m.group(0)).lower()))
+    for m in _WA_SURNAME_RE.finditer(t):
+        if m.group(1) in _EN_NOT_NAME:
+            continue
+        out.append(Candidate("person_name", m.start(), m.end(), 0.72, "structure:name_west_african",
+                             "Capitalized word + common West African surname", re.sub(r"\s+", " ", m.group(0)).lower()))
     for m in _NISBA_AR.finditer(t):
         first, fam = m.group(1), m.group(2)
         if first in _AR_STOP or first.startswith("ال") or first in _AR_NOT_FIRST or _is_ar_lexicon_term(first):
