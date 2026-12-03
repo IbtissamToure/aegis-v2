@@ -120,6 +120,16 @@ GENDER_TERMS = {
 HONORIFICS_EN = ["Mr", "Mrs", "Ms", "Miss", "Dr", "Eng", "Prof", "Sheikh", "Mr.", "Mrs.", "Ms.", "Dr.", "Eng.", "Prof."]
 HONORIFICS_AR = ["الاستاذ", "الاستاذة", "المهندس", "المهندسة", "الدكتور", "الدكتورة", "د.", "م.", "ا.", "السيد", "السيدة",
                  "الموظف", "الموظفة", "الزميل", "الزميلة", "العميل", "العميلة", "المريض", "المريضة"]
+# Diplomatic and formal titles that introduce a name ("Counsellor Amadou Diallo").
+# A title alone is never a name: a capitalized name must follow it.
+DIPLOMATIC_TITLES_EN = ["His Excellency", "Her Excellency", "H.E.", "Ambassador", "Minister-Counsellor", "Minister Counsellor",
+                        "Counsellor", "Counselor", "Consul General", "Consul-General", "Vice-Consul", "Vice Consul", "Consul",
+                        "Attaché", "Attache", "First Secretary", "Second Secretary", "Third Secretary",
+                        "Chargé d'affaires", "Charge d'affaires", "Dr.", "Prof."]
+DIPLOMATIC_TITLES_FR = ["Son Excellence", "Monsieur", "Madame", "Mme", "M.", "l'Ambassadeur", "l'Ambassadrice", "le Conseiller",
+                        "la Conseillère", "le Consul"]
+DIPLOMATIC_TITLES_AR = ["سعادة", "السفير", "السفيرة", "المستشار", "المستشارة", "القنصل العام", "القنصل", "الملحق", "السكرتير الأول"]
+HONORIFICS_AR = HONORIFICS_AR + DIPLOMATIC_TITLES_AR
 NAME_CUES_EN = ["named", "called", "employee", "colleague", "customer", "client", "manager", "candidate", "patient", "applicant"]
 NAME_CUES_AR = ["اسمه", "اسمها", "يدعى", "تدعى", "زميلي", "زميلتي", "موظفنا", "موظفتنا"]
 
@@ -137,6 +147,26 @@ FIRST_NAMES_EN = [
     "Mary", "Jennifer", "Linda", "Elizabeth", "Susan", "Jessica", "Emily", "Emma", "Olivia", "Anna", "Maria",
     "Priya", "Rahul", "Amit", "Ravi", "Arjun", "Imran", "Bilal", "Usman", "Jose", "Juan", "Carlos",
 ]
+# Common Senegalese / West African given names and surnames (Wolof, Pulaar, Serer and Mandinka origins),
+# in their usual French romanization. Given names act like FIRST_NAMES_EN. Surnames only add evidence:
+# a capitalized word followed by one of these surnames is read as a name. Short or ambiguous surnames
+# (Ba, Sy, Ka, Fall, Sow, Sall, Seck, Kane) are matched ONLY after a known given name or a title, never alone.
+# Evaluation note: none of these names occur in the evaluation datasets; out-of-lexicon West African names
+# are tested in tests/test_embassy_detection.py to keep measuring generalization.
+WEST_AFRICAN_GIVEN_NAMES = [
+    "Amadou", "Mamadou", "Ibrahima", "Moussa", "Ousmane", "Cheikh", "Abdoulaye", "Modou", "Moustapha", "Babacar",
+    "Aliou", "Alioune", "Malick", "Lamine", "Pape", "Serigne", "Souleymane", "Boubacar", "Daouda", "Assane",
+    "Aminata", "Fatou", "Fatoumata", "Mariama", "Awa", "Khady", "Ndeye", "Aissatou", "Aïssatou", "Coumba",
+    "Adama", "Astou", "Bineta", "Dieynaba", "Maimouna", "Rokhaya", "Sokhna", "Yacine", "Oumou", "Seynabou",
+]
+WEST_AFRICAN_SURNAMES = [
+    "Diallo", "Diop", "Ndiaye", "Fall", "Sow", "Ba", "Sy", "Sarr", "Gueye", "Faye", "Seck", "Mbaye", "Ndao",
+    "Cisse", "Cissé", "Kane", "Thiam", "Niang", "Diouf", "Sall", "Ka", "Dieng", "Mbengue", "Sene", "Sène",
+    "Toure", "Touré", "Camara", "Wade", "Diagne", "Ndour", "Ndoye", "Coulibaly", "Traore", "Traoré", "Konate",
+]
+WEST_AFRICAN_SURNAMES_AMBIGUOUS = {"Ba", "Sy", "Ka", "Fall", "Sow", "Sall", "Seck", "Kane", "Wade"}
+FIRST_NAMES_EN = FIRST_NAMES_EN + WEST_AFRICAN_GIVEN_NAMES
+
 FIRST_NAMES_AR = [
     "محمد", "احمد", "عبدالله", "عبدالرحمن", "عبدالعزيز", "خالد", "فهد", "فيصل", "سلطان", "سعود", "تركي", "ناصر",
     "عمر", "علي", "حسن", "حسين", "ابراهيم", "يوسف", "صالح", "سلمان", "ماجد", "بندر", "نواف", "مشعل", "راكان",
@@ -191,4 +221,12 @@ HEADER_TYPES: dict[str, str] = {
     "salary": "salary", "الراتب": "salary", "amount": "money_amount", "المبلغ": "money_amount", "price": "money_amount",
     "dob": "date_of_birth", "date_of_birth": "date_of_birth", "birth_date": "date_of_birth", "تاريخ الميلاد": "date_of_birth",
     "date": "date", "التاريخ": "date", "address": "address", "العنوان": "address", "join_year": "join_year",
+    # consular / administrative tables (EN / AR / FR)
+    "passport": "passport", "passport_no": "passport", "passport no": "passport", "passport number": "passport",
+    "passport_number": "passport", "رقم الجواز": "passport", "رقم جواز السفر": "passport", "الجواز": "passport",
+    "n° passeport": "passport", "no passeport": "passport", "numéro de passeport": "passport", "passeport": "passport",
+    "tel": "phone", "telephone": "phone", "téléphone": "phone", "phone_no": "phone", "mobile_number": "phone",
+    "رقم الهاتف": "phone", "courriel": "email", "email_address": "email", "e-mail address": "email",
+    "applicant": "person_name", "applicant_name": "person_name", "requester": "person_name", "nom": "person_name",
+    "nom complet": "person_name", "اسم المتقدم": "person_name", "مقدم الطلب": "person_name",
 }

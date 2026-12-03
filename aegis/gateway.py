@@ -22,7 +22,7 @@ from typing import Optional
 import yaml
 
 from aegis.audit.store import AuditStore
-from aegis.detection.detector import Detector
+from aegis.detection.detector import Detector, link_surnames
 from aegis.detection.types import ENTITY_TYPES, TRACKED_ATTRIBUTES
 from aegis.exposure.ledger import ExposureEngine
 from aegis.exposure.population import Population
@@ -120,6 +120,7 @@ class Aegis:
         t = tick("injection", t)
         findings = self.detector.detect(prompt, "prompt")
         findings += self.detector.detect(content, "content", start_id=len(findings) + 1) if content else []
+        findings = link_surnames({"prompt": prompt, "content": content}, findings)
         t = tick("detection", t)
         try:
             pur = self.resolver.resolve(prompt, purpose)
@@ -325,7 +326,7 @@ class Aegis:
     def scan(self, text: str) -> list:
         if len(text) > MAX_CONTENT:
             raise InputError("input too large")
-        return self.detector.detect(text, "prompt")
+        return link_surnames({"prompt": text}, self.detector.detect(text, "prompt"))
 
     def describe(self) -> dict:
         return {

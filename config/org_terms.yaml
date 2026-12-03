@@ -42,3 +42,7 @@ projects:
   barq: [Barq, برق]
   ghaith: [Ghaith, غيث]
   mizan: [Mizan, ميزان]
+  # embassy demo (fictional): invented codenames for the embassy demonstration, not real programme names
+  baobab: [Baobab, باوباب]
+  teranga_bridge: [Teranga Bridge]
+  sahel_link: [Sahel Link]

@@ -166,6 +166,11 @@ ADDRESS_RES = [
 ]
 
 _AR_STOP = set(_norm(w) for w in "في من الى على عن و او ثم الذي التي هذا هذه ذلك تلك هو هي قد لقد كان كانت يعمل تعمل مع بعد قبل عند لدى ان انه انها لم لن ما لا اي كل بين حتى".split())
+# common reporting / movement verbs (masc. and fem. past, present) and time words: a name never continues through them
+_AR_STOP |= set(_norm(w) for w in (
+    "حضر حضرت يحضر تحضر قال قالت يقول تقول طلب طلبت يطلب تطلب أرسل أرسلت يرسل ترسل ذهب ذهبت زار زارت يزور تزور "
+    "اتصل اتصلت يتصل تتصل أفاد أفادت أكد أكدت يؤكد تؤكد افتتح افتتحت وصل وصلت غادر غادرت سافر سافرت شارك شاركت "
+    "قدم قدمت استقبل استقبلت التقى التقت وقع وقعت أعلن أعلنت ترأس ترأست سيحضر ستحضر يوم اليوم أمس غدا صباح مساء").split())
 _AR_AMBIGUOUS = set(_norm(w) for w in ["امل", "عادل", "منى", "بدر", "ريم", "جود", "شوق", "اثير", "هيا", "علي", "حسن", "صالح", "نور", "سامي", "هند", "رنا", "ماجد", "راكان", "حمد", "عبير", "وجدان", "بشاير", "لطيفة", "نايف", "مها", "دانة", "سلطان"])
 _EN_AMBIGUOUS = {"Mark", "Will", "May", "Dana", "Hind", "Amal", "Ali", "Paul", "Sultan", "Juan", "Rim", "Nora"}
 _EN_NOT_NAME = set(["The", "This", "That", "These", "Those", "In", "On", "At", "For", "From", "To", "And", "Or", "But", "Our", "My", "Your",
@@ -175,7 +180,11 @@ _EN_NOT_NAME = set(["The", "This", "That", "These", "Those", "In", "On", "At", "
                     "Company", "Bank", "Ministry", "University", "Street", "Road", "Q1", "Q2", "Q3", "Q4", "AI", "HR", "IT", "Is", "Was",
                     "Has", "Have", "Also", "Then", "Now", "Today", "Hello", "Hi", "Dear", "Thanks", "Regards", "Best", "Kind", "Report",
                     "Meeting", "Email", "Subject", "Note", "Notes", "Ignore", "Customer", "Client", "Employee", "Manager", "Director",
-                    "Analyst", "Engineer", "Specialist", "Intern", "Senior", "Head", "Chief", "Vice", "President", "Mr", "Mrs", "Ms", "Dr"]
+                    "Analyst", "Engineer", "Specialist", "Intern", "Senior", "Head", "Chief", "Vice", "President", "Mr", "Mrs", "Ms", "Dr",
+                    # organizational units of embassies and administrations ("Consular Section", "Protocol Office")
+                    "Section", "Unit", "Division", "Service", "Services", "Directorate", "Bureau", "Desk", "Affairs", "Consular",
+                    "Protocol", "Chancery", "Embassy", "Consulate", "Mission", "Delegation", "Committee", "Secretariat", "Registry",
+                    "Cultural", "Administrative", "Political", "Economic", "Press", "Visa", "Visas", "Passport", "Passports"]
                    + [m.capitalize() for m in _MONTHS_EN] + [c for _, en, _ in L.CITIES.values() for c in en]
                    + [d for _, en, _ in L.DEPARTMENTS.values() for d in en])
 _FIRST_EN = set(L.FIRST_NAMES_EN)
@@ -184,6 +193,16 @@ _CAP = r"[A-Z][a-z]+(?:[-'][A-Z]?[a-z]+)?"
 _CAP_OR_AL = rf"(?:(?:Al|AL|El|bin|bint|ibn|Bin|Ibn|Abu|Abdul)[\s-])?{_CAP}"
 HON_EN_RE = re.compile(r"\b(?:Mr|Mrs|Ms|Miss|Dr|Eng|Prof|Sheikh)\.?\s+(" + _CAP_OR_AL + r"(?:\s+" + _CAP_OR_AL + r"){0,2})")
 FIRST_EN_RE = re.compile(r"(?<![A-Za-z])(" + "|".join(sorted(map(re.escape, _FIRST_EN), key=len, reverse=True)) + r")((?:\s+" + _CAP_OR_AL + r"){0,3})(?![A-Za-z])")
+_CAP_ACC = r"[A-ZÀ-Þ][a-zß-ÿ]+(?:[-'][A-ZÀ-Þ]?[a-zß-ÿ]+)?"
+
+
+_DIPLO_TITLES = sorted(L.DIPLOMATIC_TITLES_EN + L.DIPLOMATIC_TITLES_FR, key=len, reverse=True)
+# one or more stacked titles ("H.E. Ambassador ...") followed by 1-3 capitalized name words
+DIPLO_EN_RE = re.compile(r"(?<![A-Za-zÀ-ÿ])(?:(?:" + "|".join(
+    re.escape(t).replace("'", "['’]").replace(r"\ ", r"\s+") for t in _DIPLO_TITLES) + r")\s+){1,3}(" + _CAP_ACC + r"(?:\s+" + _CAP_ACC + r"){0,2})")
+_AR_HON_TOKENS = {w for h in L.HONORIFICS_AR for w in _norm(h).split()}
+_AR_TITLE_ADJ = {_norm(w) for w in ["الثقافي", "الثقافية", "الاقتصادي", "التجاري", "العسكري", "الاعلامي", "الاول", "الاولى", "الثاني",
+                                    "الثانية", "الثالث", "العام", "الفخري", "المفوض", "فوق العادة", "الصحفي", "الاجتماعي", "الديني"]}
 CUE_EN_RE = re.compile(r"\b(?:named|called|employee|colleague|customer|client|manager|candidate|patient|applicant|contractor|supervisor)\s+(" + _CAP + r"(?:\s+" + _CAP_OR_AL + r"){0,2})")
 HON_AR_RE = re.compile(r"(?:" + "|".join(sorted((re.escape(_norm(h)) for h in L.HONORIFICS_AR), key=len, reverse=True)) + rf")\s*/?\s*((?:[{AR}]+)(?:\s+(?:بن|بنت|ابن|ابو|ام|عبد)?\s*[{AR}]+){{0,3}})")
 CUE_AR_RE = re.compile(r"(?:" + "|".join(re.escape(_norm(c)) for c in L.NAME_CUES_AR) + rf")\s*:?\s*((?:[{AR}]+)(?:\s+(?:بن|بنت)?\s*[{AR}]+){{0,2}})")
@@ -407,6 +426,10 @@ def _names(t: str, out: list[Candidate]) -> None:
         if words:
             end = m.start(1) + len(" ".join(words))
             add(m.start(1), end, 0.92, "context:honorific_en", "Name after an honorific")
+    for m in DIPLO_EN_RE.finditer(t):
+        words = _trim_name_en(m.group(1).split())
+        if words:
+            add(m.start(1), m.start(1) + len(" ".join(words)), 0.9, "context:title_en", "Name after a diplomatic or formal title")
     for m in CUE_EN_RE.finditer(t):
         words = _trim_name_en(m.group(1).split())
         if words and (len(words) >= 2 or words[0] in _FIRST_EN):
@@ -423,10 +446,16 @@ def _names(t: str, out: list[Candidate]) -> None:
             add(m.start(1), m.end(1), 0.62, "lexicon:first_name", "Known given name")
 
     for m in HON_AR_RE.finditer(t):
-        words = _trim_name_ar(m.group(1).split())
+        raw = m.group(1).split()
+        # stacked titles ("سعادة السفير موسى سو") and title adjectives ("الملحق الثقافي") are not the name
+        lead = 0
+        while lead < len(raw) and (raw[lead] in _AR_HON_TOKENS or raw[lead] in _AR_TITLE_ADJ):
+            lead += 1
+        words = _trim_name_ar(raw[lead:])
         if words:
             seg = " ".join(words)
-            add(m.start(1), m.start(1) + len(seg), 0.9, "context:honorific_ar", "اسم بعد لقب / Name after an Arabic honorific")
+            s = t.index(seg, m.start(1)) if lead else m.start(1)
+            add(s, s + len(seg), 0.9, "context:honorific_ar", "اسم بعد لقب / Name after an Arabic honorific")
     for m in CUE_AR_RE.finditer(t):
         words = _trim_name_ar(m.group(1).split())
         if words:
@@ -446,6 +475,9 @@ def _names(t: str, out: list[Candidate]) -> None:
 
 _STRUCT_EN = re.compile(r"(?<![A-Za-z'])([A-Z][a-z]{2,})\s+((?:Al|El)-?[A-Z]?[a-z]{2,}|bin\s+[A-Z][a-z]{2,}|[A-Z][a-z]{2,}(?:-[A-Z][a-z]+)?)(?![A-Za-z])")
 _PRE_PERSON_EN = re.compile(r"(?:\b(?:to|for|from|with|by|named|called|dear|ask|tell|remind|cc|about|and|colleague|employee|customer)\s+)$", re.I)
+_WA_SURNAME_RE = re.compile(r"(?<![A-Za-zÀ-ÿ'])(" + _CAP_ACC + r")\s+(" + "|".join(
+    re.escape(s) for s in sorted(set(L.WEST_AFRICAN_SURNAMES) - L.WEST_AFRICAN_SURNAMES_AMBIGUOUS, key=len, reverse=True))
+    + r")(?![A-Za-zÀ-ÿ])")
 _NISBA_AR = re.compile(r"(?<![\u0621-\u064a])([\u0621-\u064a]{3,8})\s+(ال[\u0621-\u064a]{2,}ي)(?![\u0621-\u064a])")
 _AR_ADJ = set(_norm(w) for w in ["المالي", "الحالي", "التالي", "الثاني", "الماضي", "الداخلي", "الخارجي", "الرسمي", "الوطني", "الفعلي", "الشهري",
                                  "السنوي", "الدراسي", "الفني", "الاداري", "الاساسي", "العربي", "الالكتروني", "الحكومي", "الصحي", "الطبي", "الذكي",
@@ -469,6 +501,11 @@ def _structural_names(t: str, out: list[Candidate]) -> None:
             conf = 0.75 if al else (0.72 if poss else 0.66)
             out.append(Candidate("person_name", m.start(), m.end(), conf, "structure:name_en", "Two-part name pattern in a person context",
                                  re.sub(r"\s+", " ", m.group(0)).lower()))
+    for m in _WA_SURNAME_RE.finditer(t):
+        if m.group(1) in _EN_NOT_NAME:
+            continue
+        out.append(Candidate("person_name", m.start(), m.end(), 0.72, "structure:name_west_african",
+                             "Capitalized word + common West African surname", re.sub(r"\s+", " ", m.group(0)).lower()))
     for m in _NISBA_AR.finditer(t):
         first, fam = m.group(1), m.group(2)
         if first in _AR_STOP or first.startswith("ال") or first in _AR_NOT_FIRST or _is_ar_lexicon_term(first):

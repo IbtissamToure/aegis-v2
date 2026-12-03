@@ -120,6 +120,11 @@ const HERO = {
   en: "Summarize the leave request of Noura Alotaibi, 29, HR engineer in Riyadh, ID 1034567899.",
   ar: "لخّص طلب الإجازة المقدم من نورة العتيبي، 29 سنة، مهندسة موارد بشرية في الرياض، رقم الهوية 1034567899.",
 };
+// embassy edition (?audience=embassy): a fictional translation request
+const HERO_EMB = {
+  en: "Translate into French: Ms. Fatou Ndiaye (Consular Section, 0551234567) confirmed the Jeddah visit on 3 November.",
+  ar: "ترجم إلى الفرنسية: أكدت السيدة فاطو نجاي (القسم القنصلي، 0551234567) زيارة جدة يوم 3 نوفمبر.",
+};
 function markSpans(text, spans, cls) {
   const out = [], sorted = spans.slice().sort((a, b) => a.s - b.s);
   let pos = 0;
@@ -133,14 +138,15 @@ function markReplacements(text, reps) {
   return markSpans(text, spans, "rep");
 }
 async function loadHero() {
-  const prompt = HERO[LANG];
+  const prompt = (AUDIENCE === "embassy" ? HERO_EMB : HERO)[LANG];
   try {
     const d = await api("/api/v1/evaluate", { prompt, dry_run: true });
     const spans = d.findings.filter((f) => f.segment === "prompt" && f.confidence >= 0.5).map((f) => ({ s: f.start, e: f.end }));
     $("hero-in").replaceChildren(...markSpans(prompt, spans, ""));
     $("hero-out").replaceChildren(...markReplacements(d.minimized_prompt || "", d.changes.map((c) => c.replacement)));
-    $("hero-action").textContent = d.action;
-    $("hero-src").textContent = `${t("hero.live")} · ${d.purpose.label} · ${nf(d.latency_ms.total, 2)} ms`;
+    const emb = AUDIENCE === "embassy";
+    $("hero-action").textContent = emb ? t(`emb.act.${d.action}`) : d.action;
+    $("hero-src").textContent = `${t("hero.live")} · ${emb ? t(`emb.pur.${d.purpose.purpose}`) : d.purpose.label} · ${nf(d.latency_ms.total, 2)} ms`;
   } catch (_) {
     $("hero-in").textContent = prompt;
     $("hero-out").textContent = "";
@@ -445,7 +451,8 @@ document.querySelectorAll(".an").forEach((b) => b.addEventListener("click", () =
 function renderLangDependent() {
   loadHero(); setStage(STAGE); govSample(); minButtons(); runMin(); runInj(); renderViews(); renderArch(); renderResults(); loadStatus();
   if (!$("cap-dash").hidden) loadDash();
-  document.title = LANG === "ar" ? "درع | AEGIS: ذكاؤك الاصطناعي. بياناتك. تحت سيطرتك." : "AEGIS | درع: Your AI. Your Data. Your Control.";
+  document.title = AUDIENCE === "embassy" ? `AEGIS | ${t("emb.badge")}`
+    : LANG === "ar" ? "درع | AEGIS: ذكاؤك الاصطناعي. بياناتك. تحت سيطرتك." : "AEGIS | درع: Your AI. Your Data. Your Control.";
 }
 onLangChange(renderLangDependent);
 

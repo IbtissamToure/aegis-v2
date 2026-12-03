@@ -162,3 +162,21 @@ details.advanced { margin-top: 2px; } details.advanced summary { cursor: pointer
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
+
+/* ---------------------------------------------------------------- embassy edition (/app?audience=embassy) */
+html:not([data-audience="embassy"]) .emb-only { display: none; }
+.sim-label { color: #fde68a; margin: 4px 0 8px; }
+.sc-group { font-size: 15px; letter-spacing: .02em; margin: 6px 0 12px; opacity: .85; }
+.sc-divider { margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .12); }
+[dir="rtl"] .sc-group { letter-spacing: 0; }
+
+/* add a local text file as attached content */
+.file-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 6px 0 4px; }
+.file-btn { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 13.5px; font-weight: 600; padding: 6px 12px; border-radius: 9px;
+  border: 1px dashed rgba(120, 170, 255, .45); color: #cfeaff; background: rgba(90, 166, 255, .06); }
+.file-btn::before { content: "+"; font-weight: 800; }
+.file-btn:hover { border-style: solid; background: rgba(90, 166, 255, .12); }
+.file-btn:focus-within { outline: 2px solid #48d6ff; outline-offset: 2px; }
+.file-status { font-size: 13px; color: #8296b8; }
+.file-status.err { color: #ffb4b4; }
+.form .file-row label.file-btn { display: inline-flex; flex-direction: row; flex: 0 0 auto; width: auto; margin: 0; }

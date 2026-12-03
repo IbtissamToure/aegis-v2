@@ -159,10 +159,28 @@ def purge(days: float = 30):
     return {"deleted": engine().audit.purge(days)}
 
 
+DEMO_DATA = ROOT / "config" / "demo_data" / "embassy"
+
+
+def load_scenarios() -> dict:
+    """Demo scenarios with each step's ``content_file`` read into ``content``.
+
+    Only plain file names inside config/demo_data/embassy/ are accepted (no paths)."""
+    data = yaml.safe_load((ROOT / "config" / "demo_scenarios.yaml").read_text(encoding="utf-8"))
+    allowed = {p.name: p for p in DEMO_DATA.iterdir() if p.is_file() and p.suffix in {".txt", ".csv"}} if DEMO_DATA.is_dir() else {}
+    for sc in data.get("scenarios", []):
+        for st in sc.get("steps", []):
+            name = st.pop("content_file", None)
+            if name is not None:
+                if name not in allowed:
+                    raise ValueError(f"unknown demo file in scenario {sc.get('id')}")
+                st["content"] = allowed[name].read_text(encoding="utf-8")
+    return data
+
+
 @app.get("/api/v1/demo/scenarios")
 def scenarios():
-    data = yaml.safe_load((ROOT / "config" / "demo_scenarios.yaml").read_text(encoding="utf-8"))
-    return data
+    return load_scenarios()
 
 
 @app.get("/api/v1/eval/latest")
